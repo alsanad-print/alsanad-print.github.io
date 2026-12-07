@@ -26,6 +26,12 @@
       "ku": "ستیکەر"
     },
     {
+      "id": "sticker-foam",
+      "ar": "ستيكر + فوم",
+      "en": "Sticker on foam board",
+      "ku": "ستیکەر لەسەر فۆم"
+    },
+    {
       "id": "uv",
       "ar": "طباعة UV",
       "en": "UV printing",
@@ -579,6 +585,152 @@
       "desc_ar": "تصميم وطباعة بطاقة أعمال بوجهين بمقاس 9×5.6 سم: وجه كحلي بتفاصيل ذهبية يعرض أقسام المعرض، وظهر بمعلومات التواصل والموقع.",
       "desc_en": "Design and print of a two-sided 9×5.6 cm business card: a navy front with gold details showing the showroom's departments, and a back with contact details and location.",
       "desc_ku": "دیزاین و چاپی کارتی کار بە دوو ڕوو بە قەبارەی ٩×٥.٦ سم: ڕووی یەکەم بە ڕەنگی سورمەیی و وردەکاری زێڕین بەشەکانی پێشانگا پیشان دەدات، ڕووی دووەم زانیاری پەیوەندی و شوێن."
+    },
+    {
+      "id": "vivo-sanad-center",
+      "client": "vivo",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2026",
+      "img": "works/vivo/01-sanad-center-night.jpg",
+      "images": [
+        "works/vivo/02-sanad-center-front.jpg"
+      ],
+      "title_ar": "واجهة vivo — سنتر سند",
+      "title_en": "vivo storefront — Sanad Center",
+      "title_ku": "ڕووکاری vivo — سەنتەر سەنەد",
+      "area_ar": "الموصل",
+      "area_en": "Mosul",
+      "area_ku": "موسڵ",
+      "desc_ar": "حروف بارزة مضيئة لشعار vivo واسم سنتر سند على خلفية داكنة، مع إنارة سفلية للواجهة.",
+      "desc_en": "Illuminated 3D letters for the vivo logo and the Sanad Center name on a dark fascia.",
+      "desc_ku": "پیتی بەرجەستەی ڕووناک بۆ لۆگۆی vivo و ناوی سەنتەر سەنەد لەسەر باکگراوندێکی تاریک."
+    },
+    {
+      "id": "vivo-anbar-billboard",
+      "client": "vivo",
+      "kind": "build",
+      "cats": [
+        "billboards"
+      ],
+      "cat": "billboards",
+      "year": "2026",
+      "img": "works/vivo/03-anbar-billboard.jpg",
+      "title_ar": "بلبورد فلكس — vivo",
+      "title_en": "Flex billboard — vivo",
+      "title_ku": "بیلبۆردی فلێکس — vivo",
+      "area_ar": "الأنبار",
+      "area_en": "Anbar",
+      "area_ku": "ئەنبار",
+      "desc_ar": "بلبورد فلكس كبير فوق المحلات بهوية vivo الزرقاء.",
+      "desc_en": "Large flex billboard above the shops in vivo’s blue identity.",
+      "desc_ku": "بیلبۆردێکی فلێکسی گەورە لەسەر دوکانەکان بە ناسنامەی شینی vivo."
+    },
+    {
+      "id": "kaleh-milk-billboard",
+      "client": "kaleh",
+      "kind": "build",
+      "cats": [
+        "billboards"
+      ],
+      "cat": "billboards",
+      "year": "2026",
+      "img": "works/kaleh/01-billboard.jpg",
+      "title_ar": "بلبورد فلكس — حليب كاله",
+      "title_en": "Flex billboard — Kalleh milk",
+      "title_ku": "بیلبۆردی فلێکس — شیری کالە",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "بلبورد فلكس على واجهة بناية لحملة حليب كاله «سروشتي».",
+      "desc_en": "Flex billboard on a building facade for Kalleh milk’s “natural” campaign.",
+      "desc_ku": "بیلبۆردی فلێکس لەسەر ڕووکاری باڵەخانە بۆ هەڵمەتی شیری کالە «سروشتی»."
+    },
+    {
+      "id": "sevenup-billboard",
+      "client": "sevenup",
+      "kind": "build",
+      "cats": [
+        "billboards"
+      ],
+      "cat": "billboards",
+      "year": "2026",
+      "img": "works/sevenup/01-billboard.jpg",
+      "title_ar": "بلبورد فلكس — سفن أب",
+      "title_en": "Flex billboard — 7UP",
+      "title_ku": "بیلبۆردی فلێکس — سێڤن ئەپ",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "بلبورد فلكس عمودي على برج إعلاني بالكردية لحملة سفن أب موهيتو.",
+      "desc_en": "Vertical flex billboard on an advertising tower for the 7UP Mojito campaign, in Kurdish.",
+      "desc_ku": "بیلبۆردی فلێکسی ستوونی لەسەر تاوەری ڕیکلام بۆ هەڵمەتی سێڤن ئەپ مۆهیتۆ."
+    },
+    {
+      "id": "karwanchi-aloka",
+      "client": "karwanchi",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2026",
+      "img": "works/karwanchi/04-aloka.jpg",
+      "title_ar": "حروف ضوئية — ألوكا ماركت",
+      "title_en": "Illuminated letters — Aloka Market",
+      "title_ku": "پیتی ڕووناک — ئالۆکا مارکێت",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "حروف بارزة مضيئة لاسم ALOKA MARKET & REST فوق المحل، مع لوحة اسم ضوئية بالكردية.",
+      "desc_en": "Illuminated 3D letters for ALOKA MARKET & REST above the store, with a lit Kurdish name sign.",
+      "desc_ku": "پیتی بەرجەستەی ڕووناک بۆ ناوی ALOKA MARKET & REST لەسەر دوکانەکە."
+    },
+    {
+      "id": "nissan-showroom-walls",
+      "client": "nissan",
+      "kind": "build",
+      "cats": [
+        "sticker-foam"
+      ],
+      "cat": "sticker-foam",
+      "year": "2026",
+      "img": "works/nissan/02-engine.jpg",
+      "images": [
+        "works/nissan/01-brakes.jpg"
+      ],
+      "title_ar": "لوحات جدارية — صالة نيسان",
+      "title_en": "Wall panels — Nissan showroom",
+      "title_ku": "تابلۆی دیواری — هۆڵی نیسان",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "لوحات جدارية داخلية من الستيكر المطبوع على الفوم لصالة خدمة وصيانة نيسان.",
+      "desc_en": "Interior wall panels in printed sticker mounted on foam board for a Nissan service hall.",
+      "desc_ku": "تابلۆی دیواری ناوەوە لە ستیکەری چاپکراو لەسەر فۆم بۆ هۆڵی خزمەتگوزاری نیسان."
+    },
+    {
+      "id": "health-forum-backdrop",
+      "client": "health-forum",
+      "kind": "build",
+      "cats": [
+        "sticker-foam"
+      ],
+      "cat": "sticker-foam",
+      "year": "2026",
+      "img": "works/events/01-health-forum.jpg",
+      "title_ar": "خلفية منتدى الصحة الفرنسي الكردستاني",
+      "title_en": "France–Kurdistan Health Forum backdrop",
+      "title_ku": "باکگراوندی فۆرەمی تەندروستی فەرەنسا–کوردستان",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "خلفية مؤتمر كبيرة من الستيكر المطبوع على الفوم للمنتدى الأول للصحة بين فرنسا وكردستان.",
+      "desc_en": "Large printed sticker-on-foam backdrop for the first France–Kurdistan Health Forum.",
+      "desc_ku": "باکگراوندێکی گەورەی ستیکەر لەسەر فۆم بۆ یەکەمین فۆرەمی تەندروستی فەرەنسا و کوردستان."
     }
   ],
   "clients": [
@@ -647,6 +799,61 @@
       "sector_ku": "کەلوپەلی کارەبایی و ماڵەوە، مۆبایل و ژووری نوستن بە قیست — موسڵ",
       "logo": "works/clients/alteef.png",
       "strip": true
+    },
+    {
+      "id": "vivo",
+      "name_ar": "vivo — سنتر سند",
+      "name_en": "vivo — Sanad Center",
+      "name_ku": "vivo — سەنتەر سەنەد",
+      "sector_ar": "هواتف وأجهزة ذكية",
+      "sector_en": "Smartphones",
+      "sector_ku": "مۆبایل",
+      "logo": "works/clients/vivo.png",
+      "strip": true
+    },
+    {
+      "id": "kaleh",
+      "name_ar": "كاله",
+      "name_en": "Kalleh",
+      "name_ku": "کالە",
+      "sector_ar": "ألبان ومنتجات غذائية",
+      "sector_en": "Dairy & food",
+      "sector_ku": "شیرەمەنی و خۆراک",
+      "logo": "works/clients/kaleh.png",
+      "strip": true
+    },
+    {
+      "id": "sevenup",
+      "name_ar": "سفن أب",
+      "name_en": "7UP",
+      "name_ku": "سێڤن ئەپ",
+      "sector_ar": "مشروبات غازية",
+      "sector_en": "Soft drinks",
+      "sector_ku": "خواردنەوەی گازدار",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "nissan",
+      "name_ar": "نيسان",
+      "name_en": "Nissan",
+      "name_ku": "نیسان",
+      "sector_ar": "معارض وصيانة سيارات",
+      "sector_en": "Car showroom & service",
+      "sector_ku": "پێشانگا و چاککردنەوەی ئۆتۆمبێل",
+      "logo": "works/clients/nissan.png",
+      "strip": true
+    },
+    {
+      "id": "health-forum",
+      "name_ar": "منتدى الصحة الفرنسي الكردستاني",
+      "name_en": "France–Kurdistan Health Forum",
+      "name_ku": "فۆرەمی تەندروستی فەرەنسا–کوردستان",
+      "sector_ar": "مؤتمرات وفعاليات",
+      "sector_en": "Events",
+      "sector_ku": "کۆنفرانس و چالاکی",
+      "logo": "",
+      "strip": false
     }
   ],
   "updated": "2026-11-24T14:20:51.000Z"
