@@ -360,7 +360,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 <div id="inst" role="dialog" aria-label="تثبيت البرنامج"><img src="icon-96.png" alt=""><div class="t" id="msg"><b>ثبّت البرنامج على موبايلك</b><small>حتى يصير بأيقونة السند مثل أي تطبيق</small></div><button id="go">تثبيت</button><button id="x" aria-label="إغلاق">×</button></div>
 <script>
 (()=>{
- if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js?v=2',{updateViaCache:'none'}).catch(()=>{});
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  let off=false;try{off=localStorage.getItem('aziz-inst-off')==='1'}catch(e){}
  if(standalone||off) return;

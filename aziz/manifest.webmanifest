@@ -4,7 +4,7 @@
   "lang": "ar",
   "dir": "rtl",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./?app=2",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0f2a2e",
