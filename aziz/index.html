@@ -185,7 +185,7 @@ const loadLocal=()=>{try{const o=JSON.parse(localStorage.getItem(LS)||'null');if
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({workers,days,prior}))}catch(e){}};
 loadLocal();
 
-const wl=()=>Object.entries(workers).map(([id,w])=>({id,...w})).filter(w=>w.active!==false).sort((a,b)=>(a.order||0)-(b.order||0));
+const wl=()=>Object.entries(workers).map(([id,w])=>({id,...w})).filter(w=>w.active!==false).sort((a,b)=>((a.mode==='ondemand')-(b.mode==='ondemand'))||(a.order||0)-(b.order||0));
 const setSync=t=>{document.getElementById('sync').textContent=t};
 
 /* ---------- writes ---------- */
@@ -295,7 +295,7 @@ document.getElementById('lt').addEventListener('click',e=>{const c=e.target.clos
 
 /* ---------- settings ---------- */
 function renderSettings(){
-  const all=Object.entries(workers).map(([id,w])=>({id,...w})).sort((a,b)=>(a.order||0)-(b.order||0));
+  const all=Object.entries(workers).map(([id,w])=>({id,...w})).sort((a,b)=>((a.mode==='ondemand')-(b.mode==='ondemand'))||(a.order||0)-(b.order||0));
   document.getElementById('ws').innerHTML=all.map(w=>'<div class="row"><input type="text" id="n-'+esc(w.id)+'" value="'+esc(w.name)+'" data-id="'+esc(w.id)+'" aria-label="الاسم"><select data-mode="'+esc(w.id)+'" aria-label="النوع"><option value="regular"'+(w.mode!=='ondemand'?' selected':'')+'>دوام يومي</option><option value="ondemand"'+(w.mode==='ondemand'?' selected':'')+'>حسب الحاجة</option></select><button class="btn" data-act="'+esc(w.id)+'">'+(w.active===false?'إرجاع':'إخفاء')+'</button>'+(w.active===false?'<button class="btn del" data-del="'+esc(w.id)+'">حذف</button>':'')+'</div>').join('');
 }
 const ws=document.getElementById('ws');
