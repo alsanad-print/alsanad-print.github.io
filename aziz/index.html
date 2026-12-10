@@ -137,10 +137,12 @@ td.d{text-align:right;cursor:pointer}td.d:hover{text-decoration:underline}
 .row input[type=text],.add input{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 .row select{font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;font-weight:600}
+.btn.del{color:var(--no);border-color:var(--no)}
+.row:has(.del){grid-template-columns:minmax(0,1fr) auto auto auto}
 .btn.main{background:var(--ok);color:#fff;border-color:var(--ok)}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 h2{font-size:20px;margin:22px 0 4px}
-@media(max-width:480px){.row{grid-template-columns:1fr 1fr}.row input[type=text]{grid-column:1/-1}}
+@media(max-width:480px){.row,.row:has(.del){grid-template-columns:1fr 1fr}.row .del{grid-column:1/-1}.row input[type=text]{grid-column:1/-1}}
 </style>
 <section id="v-settings" hidden>
 <h2>العمال</h2>
@@ -294,10 +296,11 @@ document.getElementById('lt').addEventListener('click',e=>{const c=e.target.clos
 /* ---------- settings ---------- */
 function renderSettings(){
   const all=Object.entries(workers).map(([id,w])=>({id,...w})).sort((a,b)=>(a.order||0)-(b.order||0));
-  document.getElementById('ws').innerHTML=all.map(w=>'<div class="row"><input type="text" id="n-'+esc(w.id)+'" value="'+esc(w.name)+'" data-id="'+esc(w.id)+'" aria-label="الاسم"><select data-mode="'+esc(w.id)+'" aria-label="النوع"><option value="regular"'+(w.mode!=='ondemand'?' selected':'')+'>دوام يومي</option><option value="ondemand"'+(w.mode==='ondemand'?' selected':'')+'>حسب الحاجة</option></select><button class="btn" data-act="'+esc(w.id)+'">'+(w.active===false?'إرجاع':'إخفاء')+'</button></div>').join('');
+  document.getElementById('ws').innerHTML=all.map(w=>'<div class="row"><input type="text" id="n-'+esc(w.id)+'" value="'+esc(w.name)+'" data-id="'+esc(w.id)+'" aria-label="الاسم"><select data-mode="'+esc(w.id)+'" aria-label="النوع"><option value="regular"'+(w.mode!=='ondemand'?' selected':'')+'>دوام يومي</option><option value="ondemand"'+(w.mode==='ondemand'?' selected':'')+'>حسب الحاجة</option></select><button class="btn" data-act="'+esc(w.id)+'">'+(w.active===false?'إرجاع':'إخفاء')+'</button>'+(w.active===false?'<button class="btn del" data-del="'+esc(w.id)+'">حذف</button>':'')+'</div>').join('');
 }
 const ws=document.getElementById('ws');
 ws.addEventListener('change',e=>{const t=e.target;if(t.dataset.id){workers[t.dataset.id]={...workers[t.dataset.id],name:t.value.trim()||workers[t.dataset.id].name};saveWorker(t.dataset.id)}if(t.dataset.mode){workers[t.dataset.mode]={...workers[t.dataset.mode],mode:t.value};saveWorker(t.dataset.mode)}});
+ws.addEventListener('click',async e=>{const d=e.target.closest('button[data-del]');if(!d)return;const id=d.dataset.del,n=workers[id]?.name||'';if(!confirm('حذف «'+n+'» نهائياً مع كل تسجيلاته؟'))return;d.disabled=true;d.textContent='يحذف…';try{await run('deleteWorker',PIN,id);delete workers[id];for(const k in days){if(days[k].marks)delete days[k].marks[id];if(days[k].ot)delete days[k].ot[id]}delete prior[id];saveLocal();setSync('انحذف ✓');renderSettings()}catch(x){d.disabled=false;d.textContent='حذف';setSync('ما انحذف — تأكد من النت')}});
 ws.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const id=b.dataset.act;workers[id]={...workers[id],active:workers[id].active===false};saveWorker(id);renderSettings()});
 document.getElementById('addw').onclick=()=>{const i=document.getElementById('newname'),n=i.value.trim();if(!n)return;const id='w'+Date.now().toString(36);workers[id]={name:n,mode:'regular',active:true,order:Object.keys(workers).length+1,start:todayK()};i.value='';saveWorker(id);renderSettings()};
 document.getElementById('copy').onclick=async e=>{
