@@ -15,9 +15,37 @@
 <style>
 html,body{margin:0;height:100%;background:#0f2a2e;overflow:hidden}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;display:none;align-items:center;gap:10px;background:#0f2a2e;color:#fff;border:1px solid #22967F;border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px -10px #000;font:15px/1.5 Tahoma,sans-serif;max-width:520px;margin:0 auto}
+#inst img{width:40px;height:40px;border-radius:10px;flex:none}
+#inst .t{flex:1}#inst b{display:block;font-size:15px}#inst small{opacity:.8;font-size:13px}
+#inst button{font:inherit;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+#go{background:#22967F;color:#fff;font-weight:700}#x{background:transparent;color:#9fb4b3;font-size:20px;padding:4px 8px}
+.sh{display:inline-block;width:16px;height:18px;vertical-align:-3px;border:2px solid #f2c14e;border-top:0;border-radius:0 0 3px 3px;position:relative;margin:0 2px}
+.sh::after{content:"";position:absolute;left:50%;top:-7px;width:2px;height:12px;background:#f2c14e;transform:translateX(-50%)}
 </style>
 </head>
 <body>
 <iframe id="app" title="حضور معمل عزيز" src="https://script.google.com/macros/s/AKfycbw1QlPV1_r-SugLEzmQg1cc-9p0bSw8BYv9fXMmOQV5H2NKmT2BlK5C7A9l9bpyW4E/exec" allow="clipboard-write"></iframe>
+<div id="inst" role="dialog" aria-label="تثبيت البرنامج"><img src="icon-96.png" alt=""><div class="t" id="msg"><b>ثبّت البرنامج على موبايلك</b><small>حتى يصير بأيقونة السند مثل أي تطبيق</small></div><button id="go">تثبيت</button><button id="x" aria-label="إغلاق">×</button></div>
+<script>
+(()=>{
+ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ let off=false;try{off=localStorage.getItem('aziz-inst-off')==='1'}catch(e){}
+ if(standalone||off) return;
+ const box=document.getElementById('inst'),go=document.getElementById('go'),msg=document.getElementById('msg');
+ const hide=()=>{box.style.display='none';try{localStorage.setItem('aziz-inst-off','1')}catch(e){}};
+ document.getElementById('x').onclick=hide;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(ios){
+  msg.innerHTML='<b>ضيفه للشاشة الرئيسية</b><small>من Safari: اضغط زر المشاركة <span class="sh"></span> تحت، بعدين «إضافة إلى الشاشة الرئيسية»</small>';
+  go.style.display='none';box.style.display='flex';return;
+ }
+ let ev=null;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;box.style.display='flex'});
+ go.onclick=async()=>{if(!ev)return;ev.prompt();const r=await ev.userChoice;ev=null;box.style.display='none';if(r.outcome==='accepted')hide()};
+ addEventListener('appinstalled',hide);
+})();
+</script>
 </body>
 </html>

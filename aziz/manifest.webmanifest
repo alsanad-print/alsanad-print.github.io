@@ -3,6 +3,7 @@
   "short_name": "حضور عزيز",
   "lang": "ar",
   "dir": "rtl",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
