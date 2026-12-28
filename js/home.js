@@ -96,16 +96,20 @@ const CAT = {
   'flex': { ar: 'واجهات فلكس مطبوعة بألوان زاهية تمتد على عرض المحل وتعرض هويتك ومنتجاتك بوضوح.', en: 'Vivid printed flex fascias spanning the full storefront to show your brand and products.', ku: 'ڕووکاری فلێکسی چاپکراو بە ڕەنگی گەش بە درێژایی دوکانەکە.', ic: '<rect x="2" y="5" width="20" height="9" rx="1"/><path d="M5 14v6M19 14v6M6 9h7"/>' },
   'lit-letters': { ar: 'حروف بارزة مضيئة بإضاءة LED، من الأكريليك والفوم، تمنح واجهتك حضوراً لافتاً ليلاً ونهاراً.', en: 'LED-lit 3D letters in acrylic and foam that give your storefront presence day and night.', ku: 'پیتی بەرجەستەی ڕووناک بە LED لە ئەکریلیک و فۆم، ڕووکارەکەت شەو و ڕۆژ دیار دەکات.', ic: '<path d="M4 20V5l6 15V5"/><path d="M14 5h6M17 5v15"/><circle cx="7" cy="2.5" r=".6"/>' },
   'raised-signs': { ar: 'لوحات بارزة من الأكريليك والفوم للمداخل والجدران الداخلية والهويات المؤسسية.', en: 'Raised acrylic and foam signs for entrances, interior walls and corporate identity.', ku: 'تابلۆی بەرجەستە لە ئەکریلیک و فۆم بۆ دەروازە و دیواری ناوەوە.', ic: '<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7 10h6M7 14h10"/>' },
-  'sticker': { ar: 'ستيكر وميش مطبوع وملصوق للواجهات والزجاج والسيارات، بجودة عالية ومتانة ممتازة.', en: 'Printed and applied sticker and mesh for storefronts, glass and vehicles — durable and sharp.', ku: 'ستیکەر و میش بۆ ڕووکار و شووشە و ئۆتۆمبێل، بە کوالیتی و بەرگەگرتنی بەرز.', ic: '<path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4"/><path d="M8 14l3-3 5 5"/>' },
+  'sticker': { ar: 'ستيكر مطبوع وملصوق للواجهات والزجاج والسيارات، بجودة عالية ومتانة ممتازة.', en: 'Printed and applied sticker for storefronts, glass and vehicles — durable and sharp.', ku: 'ستیکەر بۆ ڕووکار و شووشە و ئۆتۆمبێل، بە کوالیتی و بەرگەگرتنی بەرز.', ic: '<path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4"/><path d="M8 14l3-3 5 5"/>' },
   'sticker-foam': { ar: 'ستيكر مطبوع على ألواح الفوم للوحات الجدارية والخلفيات والمعارض، بسطح مستوٍ وألوان واضحة.', en: 'Printed sticker mounted on foam board for wall panels, backdrops and showrooms.', ku: 'ستیکەری چاپکراو لەسەر تەختەی فۆم بۆ تابلۆی دیواری و باکگراوند و پێشانگاکان.', ic: '<rect x="3" y="5" width="18" height="13" rx="1"/><path d="M3 18l3 2h15"/><path d="M7 13l3-3 4 4"/>' },
   'uv': { ar: 'طباعة UV مباشرة على الألواح والبلاستيك والفوم بألوان دقيقة وثابتة.', en: 'Direct UV printing on boards, plastic and foam with precise, lasting colour.', ku: 'چاپی UV ڕاستەوخۆ لەسەر تەختە و پلاستیک و فۆم بە ڕەنگی ورد.', ic: '<rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M7 9V4h10v5M7 17v3h10v-3"/>' },
   'lightbox': { ar: 'بوكسات ولوحات ضوئية للمحلات بإضاءة متجانسة — علوية، دائرية وجدارية.', en: 'Evenly lit light boxes and signs for shops — fascia, round and wall-mounted.', ku: 'بۆکس و تابلۆی ڕووناک بۆ دوکانەکان — سەرەوە، بازنەیی و دیواری.', ic: '<rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="M7 9h10"/>' },
-  'rollup': { ar: 'رول أب وستاندات عرض للمعارض والفروع والمنتجات، سهلة النقل والتركيب.', en: 'Roll-ups and display stands for exhibitions, branches and products — easy to carry and set up.', ku: 'ڕۆڵ ئەپ و ستاندی نمایش بۆ پێشانگا و لق و بەرهەمەکان.', ic: '<rect x="7" y="3" width="10" height="15" rx="1"/><path d="M5 21h14M12 18v3"/>' },
+  'rollup': { ar: 'ستاندات عرض للمنتجات داخل المتاجر، بأرفف مضيئة وهوية العلامة.', en: 'In-store product display stands with lit shelves and full branding.', ku: 'ستاندی نمایشی بەرهەم لە ناو فرۆشگا، بە ڕەفەی ڕووناک.', ic: '<rect x="7" y="3" width="10" height="15" rx="1"/><path d="M5 21h14M12 18v3"/>' },
   'billboards': { ar: 'لوحات طرقية وواجهات أبنية بالمقاسات الكبيرة للحملات الإعلانية.', en: 'Large-format billboards and building wraps for advertising campaigns.', ku: 'بیلبۆرد و ڕووکاری باڵەخانە بە قەبارەی گەورە بۆ هەڵمەتە ڕیکلامییەکان.', ic: '<rect x="2" y="4" width="20" height="10" rx="1"/><path d="M8 14v7M16 14v7"/>' },
   'flags': { ar: 'أعلام شراعية ومنضدية ورئاسية بطباعة واضحة تتحمّل الظروف الخارجية.', en: 'Feather, table and ceremonial flags with crisp print built for outdoors.', ku: 'ئاڵای شەراعی و مێز بە چاپی ڕوون بۆ دەرەوە.', ic: '<path d="M6 21V3"/><path d="M6 4c6-2 9 3 13 1v9c-4 2-7-3-13-1"/>' },
   'wayfinding': { ar: 'لوحات إرشادية وسلامة للمكاتب والمباني، بتصميم واضح ومتّسق مع هويتك.', en: 'Wayfinding and safety signs for offices and buildings, clear and on-brand.', ku: 'تابلۆی ڕێنمایی و سەلامەتی بۆ ئۆفیس و باڵەخانەکان.', ic: '<path d="M12 3v18"/><path d="M5 6h11l3 3-3 3H5z"/>' },
   'print': { ar: 'كارتات، وصولات، منيوات، أغلفة وبروشورات بطباعة دقيقة تناسب كل الأعمال.', en: 'Business cards, receipt books, menus, folders and brochures printed with precision.', ku: 'کارت، وەسڵ، مینیو و بڕۆشوور بە چاپی ورد.', ic: '<path d="M7 3h10v18H7z"/><path d="M10 7h4M10 11h4M10 15h2"/>' },
   'business-cards': { ar: 'بطاقات أعمال بوجهين بتصميم عصري وطباعة دقيقة تعرّف بنشاطك وتسهّل التواصل معك.', en: 'Two-sided business cards with a modern design and precise printing that introduce your business and make you easy to reach.', ku: 'کارتی کار بە دوو ڕوو بە دیزاینی مۆدێرن و چاپی ورد بۆ ناساندنی کارەکەت و ئاسانکردنی پەیوەندی.', ic: '<rect x="2.5" y="5.5" width="19" height="13" rx="2"/><circle cx="8" cy="11" r="1.8"/><path d="M13 9.5h5M13 13h5M6 16h4"/>' },
+  'featured-product': { ar: 'مجسمات بارزة للمنتج نفسه على الواجهة، تلفت النظر وتميّز العلامة عن المحيط.', en: 'Raised replicas of the product itself on the storefront, drawing the eye to the brand.', ku: 'بەرهەمەکە بە شێوەی بەرجەستە لەسەر ڕووکار، سەرنج ڕادەکێشێت.', ic: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>' },
+  'mesh-sticker': { ar: 'ميش مطبوع لواجهات الأبنية والزجاج والأبواب المعدنية بمساحات كبيرة.', en: 'Printed mesh for building faces, glass fronts and metal shutters, at large sizes.', ku: 'مێشی چاپکراو بۆ ڕووی بینا و شووشە و دەرگای کانزایی.', ic: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>' },
+  'internal-header': { ar: 'هيدرات داخلية فوق الرفوف والثلاجات تعرض العلامة داخل المتجر.', en: 'Interior headers above shelves and fridges that carry the brand inside the store.', ku: 'هێدەری ناوەوە لەسەر ڕەفە و سەلاجەکان.', ic: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11M19 9v11M5 14h14"/>' },
+  'roll-ups': { ar: 'ستاندات رول أب للفروع والمعارض، سهلة النقل والتركيب.', en: 'Roll-up banners for branches and exhibitions, easy to carry and set up.', ku: 'ڕۆڵ ئەپ بۆ لق و پێشانگا، بە ئاسانی دەگوازرێتەوە.', ic: '<rect x="7" y="3" width="10" height="15" rx="1"/><path d="M5 21h14M12 18v3"/>' },
   'identity': { ar: 'هويات بصرية وشعارات وتصاميم تطبع حضور علامتك في ذهن عملائك.', en: 'Visual identities, logos and designs that make your brand memorable.', ku: 'ناسنامەی بینراو و لۆگۆ و دیزاین بۆ مارکەکەت.', ic: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>' },
 };
 const IC = {
@@ -183,12 +187,13 @@ function renderAbout() {
   $('#why').innerHTML = t('why').map(([h, p], i) => `<div class="why-item">${svg(IC[icons[i]])}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 }
 
-const usedCats = () => D.categories.filter(c => D.works.some(w => catsOf(w).includes(c.id)));
+const mainCat = w => catsOf(w)[0];   // home page: each work appears once, under its first category
+const usedCats = () => D.categories.filter(c => D.works.some(w => mainCat(w) === c.id));
 const countLabel = n => `${n} <span>${n === 1 ? t('works1') : t('worksN')}</span>`;
 
 function renderServices() {
   $('#svcGrid').innerHTML = usedCats().map(c => {
-    const n = D.works.filter(w => catsOf(w).includes(c.id)).length;
+    const n = D.works.filter(w => mainCat(w) === c.id).length;
     return `<a class="svc reveal" href="#cat-${esc(c.id)}">${svg((CAT[c.id] || CAT.identity).ic)}<h3>${esc(pick(c, lang))}</h3><div class="n">${countLabel(n)}</div></a>`;
   }).join('');
 }
@@ -203,13 +208,11 @@ function renderCats() {
   LB.all = [];
   let html = '';
   usedCats().forEach((c, k) => {
-    const ws = D.works.filter(w => catsOf(w).includes(c.id));
-    const items = ws.flatMap(w => imgsOf(w).map(src => ({ src, w, title: field(w, 'title', lang), client: cName(clientOf(w)), area: field(w, 'area', lang), cat: pick(c, lang) })));
+    const ws = D.works.filter(w => mainCat(w) === c.id);
+    const items = ws.map(w => imgsOf(w)[0]).map((src, j) => ({ src, w: ws[j], title: field(ws[j], 'title', lang), client: cName(clientOf(ws[j])), area: field(ws[j], 'area', lang), cat: pick(c, lang) }));
     const start = LB.all.length; LB.all.push(...items);
-    // repeat so the strip is always wider than the screen, then duplicate for a seamless loop
-    const few = items.length < 4;  // small sets: show them still instead of repeating the same photos
+    const few = items.length < 6;  // small sets: show them still instead of repeating the same photos
     let row = items.map((it, j) => [it, start + j]);
-    if (!few) while (row.length < 8) row = row.concat(items.map((it, j) => [it, start + j]));
     const cards = row.map(([it, i]) => cardHTML(it, i)).join('');
     const dur = Math.max(30, row.length * 6);
     html += `<div class="cat" id="cat-${esc(c.id)}">

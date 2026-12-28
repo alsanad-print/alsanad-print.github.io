@@ -46,7 +46,7 @@
     {
       "id": "rollup",
       "ar": "ستاندات",
-      "en": "stands",
+      "en": "Display stands",
       "ku": "ستاند"
     },
     {
@@ -82,28 +82,32 @@
     {
       "id": "signg",
       "ar": "ساينج",
-      "en": "signg"
+      "en": "Signage",
+      "ku": "ساین"
     },
     {
       "id": "featured-product",
       "ar": "منتج بارز",
-      "en": "Featured Product"
+      "en": "Raised products",
+      "ku": "بەرهەمی بەرجەستە"
     },
     {
       "id": "internal-header",
       "ar": "هيدر داخلي",
-      "en": "Internal Header",
-      "ku": "ريكلامى هيدهرى ناوخويى"
+      "en": "Interior headers",
+      "ku": "هێدەری ناوەوە"
     },
     {
       "id": "mesh-sticker",
       "ar": "ميش",
-      "en": "Mesh Sticker"
+      "en": "Mesh",
+      "ku": "مێش"
     },
     {
       "id": "roll-ups",
-      "ar": "رول اب",
-      "en": "Roll-ups"
+      "ar": "رول أب",
+      "en": "Roll-ups",
+      "ku": "ڕۆڵ ئەپ"
     }
   ],
   "works": [
@@ -145,13 +149,13 @@
       "area_ku": "موسڵ",
       "desc_ar": "لوحة بارزة من الأكريليك والفوم مع ستيكر ملوّن، ضمن الهوية الداخلية للفرع.",
       "desc_en": "Raised acrylic and foam sign with color vinyl, part of the branch interior identity.",
-      "images": [
-        "works/alsaqi/02-interior-wall-sign-2.jpg"
-      ],
       "cats": [
         "raised-signs"
       ],
-      "desc_ku": "تابلۆیەکی بەرجەستە لە ئەکریلیک و فۆم لەگەڵ ستیکەری ڕەنگاوڕەنگ، بەشێک لە ناسنامەی ناوەوەی لق."
+      "desc_ku": "تابلۆیەکی بەرجەستە لە ئەکریلیک و فۆم لەگەڵ ستیکەری ڕەنگاوڕەنگ، بەشێک لە ناسنامەی ناوەوەی لق.",
+      "images": [
+        "works/alsaqi/02-interior-wall-sign-2.jpg"
+      ]
     },
     {
       "id": "no1-torku-stand",
@@ -254,19 +258,19 @@
       "area_ku": "موسڵ",
       "desc_ar": "شعار جداري مطبوع بتقنية UV بمقاس 60×60 سم، مع التركيب.",
       "desc_en": "Wall logo UV-printed at 60×60 cm, including installation.",
-      "images": [
-        "works/alsaqi/07-wall-logo-2.jpg"
-      ],
       "cats": [
         "uv"
       ],
-      "desc_ku": "لۆگۆیەکی دیواری چاپکراو بە تەکنیکی UV بە قەبارەی ٦٠×٦٠ سم، لەگەڵ دامەزراندن."
+      "desc_ku": "لۆگۆیەکی دیواری چاپکراو بە تەکنیکی UV بە قەبارەی ٦٠×٦٠ سم، لەگەڵ دامەزراندن.",
+      "images": [
+        "works/alsaqi/07-wall-logo-2.jpg"
+      ]
     },
     {
       "id": "alsaqi-safety-signs",
       "client": "alsaqi",
       "kind": "build",
-      "cat": "uv",
+      "cat": "wayfinding",
       "year": "2026",
       "img": "works/alsaqi/08-safety-signs.jpg",
       "title_ar": "لوحات دلالة",
@@ -285,8 +289,8 @@
         "works/alsaqi/08-safety-signs-6.jpg"
       ],
       "cats": [
-        "uv",
-        "wayfinding"
+        "wayfinding",
+        "uv"
       ],
       "desc_ku": "تابلۆکانی دەرچوونی فریاکەوتن و چاودێری بە کامێرا، چاپکراو بە تەکنیکی UV لەسەر پلاستیک و فۆم."
     },
@@ -294,7 +298,7 @@
       "id": "alsaqi-wayfinding",
       "client": "alsaqi",
       "kind": "build",
-      "cat": "uv",
+      "cat": "wayfinding",
       "year": "2026",
       "img": "works/alsaqi/09-wayfinding.jpg",
       "title_ar": "اللوحات الإرشادية",
@@ -311,8 +315,8 @@
         "works/alsaqi/09-wayfinding-4.jpg"
       ],
       "cats": [
-        "uv",
-        "wayfinding"
+        "wayfinding",
+        "uv"
       ],
       "desc_ku": "تابلۆی ڕێنمایی بۆ ئۆفیسەکانی ناوەوە، چاپکراو بە تەکنیکی UV لەسەر پلاستیک."
     },
@@ -331,13 +335,13 @@
       "area_ku": "موسڵ",
       "desc_ar": "منصات طاولة ولوحات رموز QR لتطبيق الشركة ومنصات الشكاوى، مطبوعة بتقنية UV.",
       "desc_en": "Table stands and QR signs for the company app and complaint platforms, UV-printed.",
-      "images": [
-        "works/alsaqi/10-qr-stands-2.jpg"
-      ],
       "cats": [
         "uv"
       ],
-      "desc_ku": "ستاندی مێز و تابلۆی کۆدی QR بۆ ئەپی کۆمپانیا و سکاڵاکان، چاپکراو بە تەکنیکی UV."
+      "desc_ku": "ستاندی مێز و تابلۆی کۆدی QR بۆ ئەپی کۆمپانیا و سکاڵاکان، چاپکراو بە تەکنیکی UV.",
+      "images": [
+        "works/alsaqi/10-qr-stands-2.jpg"
+      ]
     },
     {
       "id": "karwanchi-khoshawi",
@@ -530,7 +534,7 @@
       "area_ar": "الموصل",
       "area_en": "Mosul",
       "area_ku": "موسڵ",
-      "desc_ar": "ستاندا رول أب بتصميم يعرض خدمات تطبيق الساقي.",
+      "desc_ar": "ستاندان رول أب بتصميم يعرض خدمات تطبيق الساقي.",
       "desc_en": "Two roll-up banners presenting the Al-Saqi app services.",
       "images": [
         "works/alsaqi/03-roll-ups-2.jpg"
@@ -595,9 +599,9 @@
         "works/alteef/02-front.jpg",
         "works/alteef/03-back.jpg"
       ],
-      "title_ar": "بزنس كارت",
-      "title_en": "Two-sided business card for a retail showroom",
-      "title_ku": "کارتی کار بە دوو ڕوو بۆ پێشانگایەکی بازرگانی",
+      "title_ar": "بطاقة أعمال — معرض الطيف للتقسيط",
+      "title_en": "Business card — Al-Teef Installment Showroom",
+      "title_ku": "کارتی کار — پێشانگای ئەلتەیف",
       "area_ar": "الموصل",
       "area_en": "Mosul",
       "area_ku": "موسڵ",
@@ -695,7 +699,7 @@
       "cat": "lit-letters",
       "year": "2026",
       "img": "works/karwanchi/04-aloka.jpg",
-      "title_ar": "احرف ضوئية بارزة — ألوكا ماركت",
+      "title_ar": "حروف ضوئية بارزة — ألوكا ماركت",
       "title_en": "Illuminated letters — Aloka Market",
       "title_ku": "پیتی ڕووناک — ئالۆکا مارکێت",
       "area_ar": "أربيل",
@@ -738,35 +742,35 @@
       "cat": "flex",
       "year": "2026",
       "img": "works/events/01-health-forum.jpg",
-      "title_ar": "ايفينت فلكس",
-      "title_en": "France–Kurdistan Health Forum backdrop",
-      "title_ku": "باکگراوندی فۆرەمی تەندروستی فەرەنسا–کوردستان",
+      "title_ar": "خلفية فلكس للفعاليات — منتدى الصحة الفرنسي الكردستاني",
+      "title_en": "Flex event backdrop — France–Kurdistan Health Forum",
+      "title_ku": "باکگراوندی فلێکس بۆ بۆنە — فۆرەمی تەندروستی فەرەنسا–کوردستان",
       "area_ar": "أربيل",
       "area_en": "Erbil",
       "area_ku": "هەولێر",
-      "desc_ar": "خلفية مؤتمر كبيرة من الستيكر المطبوع على الفوم للمنتدى الأول للصحة بين فرنسا وكردستان.",
-      "desc_en": "Large printed sticker-on-foam backdrop for the first France–Kurdistan Health Forum.",
-      "desc_ku": "باکگراوندێکی گەورەی ستیکەر لەسەر فۆم بۆ یەکەمین فۆرەمی تەندروستی فەرەنسا و کوردستان."
+      "desc_ar": "خلفية فلكس كبيرة لفعالية منتدى الصحة الأول بين فرنسا وكردستان في أربيل.",
+      "desc_en": "Large flex backdrop for the first France–Kurdistan Health Forum event in Erbil.",
+      "desc_ku": "باکگراوندی فلێکسی گەورە بۆ یەکەم فۆرەمی تەندروستی فەرەنسا–کوردستان لە هەولێر."
     },
     {
       "id": "no1-abu-abeer",
       "client": "no1",
       "kind": "build",
       "cats": [
+        "featured-product",
         "flex",
-        "signg",
-        "featured-product"
+        "signg"
       ],
-      "cat": "flex",
+      "cat": "featured-product",
       "year": "2026",
       "img": "works/no1/no1-abu-abeer-01.jpg",
-      "title_ar": "فلكس منتج بارز — أسواق  أبو عبير",
-      "title_en": "Raised letters — Abu Abeer Markets & Cosmetics",
-      "title_ku": "پیتی بەرجەستە — بازاڕ و کۆزمەتیکی ئەبو عەبیر",
+      "title_ar": "واجهة فلكس بمنتج بارز — أسواق أبو عبير",
+      "title_en": "Flex storefront with raised product — Abu Abeer Markets",
+      "title_ku": "ڕووکاری فلێکس بە بەرهەمی بەرجەستە — بازاڕی ئەبو عەبیر",
       "area_ar": "الموصل",
-      "desc_ar": "فلكس مع حديد + منتج بارز",
-      "desc_en": "Fabrication and installation of raised shop-name letters above a no:1 branded flex front.",
-      "desc_ku": "دروستکردن و دامەزراندنی پیتی بەرجەستە لەسەر ڕووکاری فلێکسی نەمبەر وەن.",
+      "desc_ar": "واجهة فلكس على هيكل حديدي بهوية نمبر ون، مع منتج بارز يتوسط الواجهة.",
+      "desc_en": "No:1 flex storefront on an iron frame, with a raised product at its centre.",
+      "desc_ku": "ڕووکاری فلێکسی نەمبەر وەن لەسەر چوارچێوەی ئاسن، لەگەڵ بەرهەمێکی بەرجەستە.",
       "area_en": "Mosul",
       "area_ku": "موسڵ"
     },
@@ -775,17 +779,16 @@
       "client": "no1",
       "kind": "build",
       "cats": [
+        "featured-product",
         "flex",
-        "lit-letters",
-        "signg",
-        "featured-product"
+        "signg"
       ],
-      "cat": "flex",
+      "cat": "featured-product",
       "year": "2026",
       "img": "works/no1/no1-dijla-01.jpg",
-      "title_ar": "واجهة فلكس — أسواق دجلة",
-      "title_en": "Flex storefront — Dijla Markets",
-      "title_ku": "ڕووکاری فلێکس — بازاڕی دیجلە",
+      "title_ar": "واجهة فلكس بمنتج بارز — أسواق دجلة",
+      "title_en": "Flex storefront with raised product — Dijla Markets",
+      "title_ku": "ڕووکاری فلێکس بە بەرهەمی بەرجەستە — بازاڕی دیجلە",
       "desc_ar": "تنفيذ واجهة فلكس مطبوعة بهوية نمبر ون، مع عناصر بارزة مضاءة لأصابع الشوكولاتة لتعزيز الحضور الليلي للواجهة.",
       "desc_en": "Printed flex storefront in no:1 branding, with illuminated raised chocolate-stick elements for strong night-time visibility.",
       "desc_ku": "ڕووکاری فلێکسی چاپکراو بە ناسنامەی نەمبەر وەن، لەگەڵ پارچەی بەرجەستەی ڕووناک بۆ دیاربوونی شەوانە."
@@ -795,15 +798,15 @@
       "client": "no1",
       "kind": "build",
       "cats": [
-        "lit-letters",
-        "featured-product"
+        "featured-product",
+        "flex"
       ],
-      "cat": "lit-letters",
+      "cat": "featured-product",
       "year": "2026",
       "img": "works/no1/no1-zozan-01.jpg",
-      "title_ar": "واجهة فلكس — ماركت زوزان",
-      "title_en": "Flex storefront — Zozan Market",
-      "title_ku": "ڕووکاری فلێکس — مارکێتی زۆزان",
+      "title_ar": "واجهة فلكس بمنتج بارز — ماركت زوزان 2",
+      "title_en": "Flex storefront with raised product — Zozan Market 2",
+      "title_ku": "ڕووکاری فلێکس بە بەرهەمی بەرجەستە — مارکێتی زۆزان 2",
       "desc_ar": "تنفيذ واجهة فلكس مطبوعة بهوية نمبر ون، مع عناصر بارزة مضاءة لأصابع الشوكولاتة لتعزيز الحضور الليلي للواجهة.",
       "desc_en": "Printed flex storefront in no:1 branding, with illuminated raised chocolate-stick elements for strong night-time visibility.",
       "desc_ku": "ڕووکاری فلێکسی چاپکراو بە ناسنامەی نەمبەر وەن، لەگەڵ پارچەی بەرجەستەی ڕووناک بۆ دیاربوونی شەوانە."
@@ -813,16 +816,15 @@
       "client": "no1",
       "kind": "build",
       "cats": [
-        "flex",
-        "lit-letters",
-        "featured-product"
+        "featured-product",
+        "flex"
       ],
-      "cat": "flex",
+      "cat": "featured-product",
       "year": "2026",
       "img": "works/no1/no1-srood-01.jpg",
-      "title_ar": "واجهة فلكس — ماركت سرود",
-      "title_en": "Flex storefront — Srood Market",
-      "title_ku": "ڕووکاری فلێکس — مارکێتی سروود",
+      "title_ar": "واجهة فلكس بمنتج بارز — ماركت سرود",
+      "title_en": "Flex storefront with raised product — Srood Market",
+      "title_ku": "ڕووکاری فلێکس بە بەرهەمی بەرجەستە — مارکێتی سروود",
       "desc_ar": "تنفيذ واجهة فلكس مطبوعة بهوية نمبر ون، مع عناصر بارزة مضاءة لأصابع الشوكولاتة لتعزيز الحضور الليلي للواجهة.",
       "desc_en": "Printed flex storefront in no:1 branding, with illuminated raised chocolate-stick elements for strong night-time visibility.",
       "desc_ku": "ڕووکاری فلێکسی چاپکراو بە ناسنامەی نەمبەر وەن، لەگەڵ پارچەی بەرجەستەی ڕووناک بۆ دیاربوونی شەوانە."
@@ -832,16 +834,16 @@
       "client": "no1",
       "kind": "build",
       "cats": [
+        "featured-product",
         "flex",
-        "signg",
-        "featured-product"
+        "signg"
       ],
-      "cat": "flex",
+      "cat": "featured-product",
       "year": "2026",
       "img": "works/no1/no1-row-01.jpg",
-      "title_ar": "واجهات فلكس — سلسلة محلات على الطريق العام",
-      "title_en": "Flex storefronts — roadside shop row",
-      "title_ku": "ڕووکاری فلێکس — زنجیرە دووکانی سەر ڕێگا",
+      "title_ar": "واجهة فلكس بمنتج بارز — سلسلة محلات على الطريق العام",
+      "title_en": "Flex storefront with raised product — roadside shop row",
+      "title_ku": "ڕووکاری فلێکس بە بەرهەمی بەرجەستە — زنجیرە دووکانی سەر ڕێگا",
       "desc_ar": "تنفيذ مجموعة واجهات فلكس متتالية بهوية نمبر ون مع عناصر بارزة مضاءة، لتوحيد الحضور البصري للعلامة على امتداد الطريق.",
       "desc_en": "A run of no:1 flex storefronts with illuminated raised elements, giving the brand one consistent presence along the road.",
       "desc_ku": "زنجیرەیەک ڕووکاری فلێکسی نەمبەر وەن لەگەڵ پارچەی بەرجەستەی ڕووناک بە درێژایی ڕێگاکە."
@@ -851,16 +853,16 @@
       "client": "no1",
       "kind": "build",
       "cats": [
+        "featured-product",
         "flex",
-        "signg",
-        "featured-product"
+        "signg"
       ],
-      "cat": "flex",
+      "cat": "featured-product",
       "year": "2026",
       "img": "works/no1/no1-haj-waleed-01.jpg",
-      "title_ar": "واجهة فلكس — محلات حاج وليد",
-      "title_en": "Flex storefront — Haj Waleed Stores",
-      "title_ku": "ڕووکاری فلێکس — دووکانەکانی حاجی وەلید",
+      "title_ar": "واجهة فلكس بمنتج بارز — محلات حاج وليد",
+      "title_en": "Flex storefront with raised product — Haj Waleed Stores",
+      "title_ku": "ڕووکاری فلێکس بە بەرهەمی بەرجەستە — دووکانەکانی حاجی وەلید",
       "desc_ar": "واجهة فلكس مطبوعة بهوية نمبر ون مع تثبيت محكم على هيكل المحل.",
       "desc_en": "Printed no:1 flex storefront, securely mounted on the shop structure.",
       "desc_ku": "ڕووکاری فلێکسی چاپکراوی نەمبەر وەن بە دامەزراندنی پتەو."
@@ -870,19 +872,19 @@
       "client": "no1",
       "kind": "build",
       "cats": [
+        "featured-product",
         "flex",
-        "signg",
-        "featured-product"
+        "signg"
       ],
-      "cat": "flex",
+      "cat": "featured-product",
       "year": "2026",
       "img": "works/no1/no1-nabd-alhayat-01.jpg",
       "images": [
         "works/no1/no1-nabd-alhayat-02.jpg"
       ],
-      "title_ar": "واجهة فلكس — ماركت نبض الحياة",
-      "title_en": "Flex storefront — Nabd Al-Hayat Market",
-      "title_ku": "ڕووکاری فلێکس — مارکێتی نەبزی ژیان",
+      "title_ar": "واجهة فلكس بمنتج بارز — ماركت نبض الحياة",
+      "title_en": "Flex storefront with raised product — Nabd Al-Hayat Market",
+      "title_ku": "ڕووکاری فلێکس بە بەرهەمی بەرجەستە — مارکێتی نەبزی ژیان",
       "desc_ar": "واجهة فلكس بهوية نمبر ون تتكامل مع تصميم المبنى وتمنح المحل حضوراً واضحاً على الشارع.",
       "desc_en": "A no:1 flex storefront that sits cleanly within the building and gives the shop a clear street presence.",
       "desc_ku": "ڕووکاری فلێکسی نەمبەر وەن کە لەگەڵ بیناکە دەگونجێت و دووکانەکە دیار دەکات."
@@ -893,18 +895,20 @@
       "kind": "build",
       "cats": [
         "billboards",
-        "signg",
         "featured-product"
       ],
       "cat": "billboards",
       "year": "2026",
       "img": "works/no1/no1-sham-mall-01.jpg",
-      "title_ar": "واجهة فلكس — مول الشام",
-      "title_en": "Flex facade — Al-Sham Mall",
-      "title_ku": "ڕووکاری فلێکس — مۆڵی شام",
+      "title_ar": "بلبورد فلكس بمنتج بارز — مول الشام",
+      "title_en": "Flex billboard with raised product — Al-Sham Mall",
+      "title_ku": "بیلبۆردی فلێکس بە بەرهەمی بەرجەستە — مۆڵی شام",
       "desc_ar": "واجهة إعلانية كبيرة بهوية نمبر ون على جدار مول الشام، مصممة لتبقى واضحة ليلاً تحت الإضاءة.",
       "desc_en": "Large no:1 advertising facade on the wall of Al-Sham Mall, designed to read clearly at night.",
-      "desc_ku": "ڕووکارێکی ڕیکلامی گەورەی نەمبەر وەن لەسەر دیواری مۆڵی شام، بۆ دیاربوونی شەوانە."
+      "desc_ku": "ڕووکارێکی ڕیکلامی گەورەی نەمبەر وەن لەسەر دیواری مۆڵی شام، بۆ دیاربوونی شەوانە.",
+      "area_ar": "الموصل",
+      "area_en": "Mosul",
+      "area_ku": "موسڵ"
     },
     {
       "id": "no1-mazaya-banners",
@@ -916,12 +920,12 @@
       "cat": "featured-product",
       "year": "2026",
       "img": "works/no1/no1-mazaya-banners-01.jpg",
-      "title_ar": "بنرات فلكس عمودية — مزايا التسوق",
-      "title_en": "Vertical flex banners — Mazaya Shopping",
-      "title_ku": "بەنەری فلێکسی ستوونی — مەزایای بازاڕکردن",
-      "desc_ar": "بنرات فلكس عمودية بهوية نمبر ون مثبتة على واجهة المبنى لرفع ظهور العلامة من مسافات بعيدة.",
-      "desc_en": "Vertical no:1 flex banners fixed to the building front for long-distance visibility.",
-      "desc_ku": "بەنەری فلێکسی ستوونی نەمبەر وەن لەسەر ڕووی بیناکە بۆ دیاربوون لە دوورەوە."
+      "title_ar": "منتج بارز عمودي — مزايا التسوق",
+      "title_en": "Vertical raised products — Mazaya Shopping",
+      "title_ku": "بەرهەمی بەرجەستەی ستوونی — مەزایای بازاڕکردن",
+      "desc_ar": "مجسمان عموديان بارزان لأصابع نمبر ون على واجهة المبنى، لرفع ظهور العلامة من مسافات بعيدة.",
+      "desc_en": "Two vertical raised no:1 bars on the building front, for long-distance visibility.",
+      "desc_ku": "دوو بەرهەمی بەرجەستەی ستوونی نەمبەر وەن لەسەر ڕووی بیناکە بۆ دیاربوون لە دوورەوە."
     },
     {
       "id": "cocacola-fifa-billboard",
@@ -951,7 +955,7 @@
         "billboards"
       ],
       "cat": "billboards",
-      "year": "2026",
+      "year": "2025",
       "img": "works/cocacola/cocacola-ankawa-vertical-01.jpg",
       "title_ar": "بلبورد عمودي — كوكاكولا، عنكاوة",
       "title_en": "Vertical billboard — Coca-Cola, Ankawa",
@@ -1088,10 +1092,10 @@
       "client": "samsung",
       "kind": "build",
       "cats": [
-        "sticker",
+        "mesh-sticker",
         "billboards"
       ],
-      "cat": "sticker",
+      "cat": "mesh-sticker",
       "year": "2026",
       "img": "works/samsung/samsung-mesh-01.jpg",
       "title_ar": "تغليف واجهة مبنى بالميش — سامسونج",
@@ -1111,13 +1115,13 @@
       "cat": "signg",
       "year": "2026",
       "img": "works/karwanchi/karwanchi-interior-wall-01.jpg",
-      "title_ar": "ساينج فلكس — كرونجي K9",
-      "title_en": "Interior wall graphic — Karwanchi K9",
-      "title_ku": "وێنەی دیواری ناوەوە — کاروانچی K9",
+      "title_ar": "ساينج فلكس داخلي — كرونجي K9",
+      "title_en": "Interior flex sign — Karwanchi K9",
+      "title_ku": "ساینی فلێکسی ناوەوە — کاروانچی K9",
       "area_ar": "أربيل",
-      "desc_ar": "جدارية داخلية لمشروب الطاقة K9 فلكس ساينج",
-      "desc_en": "Interior wall graphic for K9 energy drink, giving the point of sale a strong in-store presence.",
-      "desc_ku": "وێنەی دیواری ناوەوە بۆ خواردنەوەی وزەی K9 لە ناو فرۆشگا.",
+      "desc_ar": "ساينج فلكس داخلي لمشروب الطاقة K9 يمنح نقطة البيع حضوراً بصرياً قوياً داخل المتجر.",
+      "desc_en": "Interior flex sign for K9 energy drink, giving the point of sale a strong in-store presence.",
+      "desc_ku": "ساینی فلێکسی ناوەوە بۆ خواردنەوەی وزەی K9 لە ناو فرۆشگا.",
       "area_en": "Erbil",
       "area_ku": "هەولێر"
     },
@@ -1150,23 +1154,22 @@
       "cat": "flex",
       "year": "2026",
       "img": "works/karwanchi/karwanchi-dinkara-01.jpg",
-      "title_ar": "واجهة فلكس — ماركت دنكارة",
-      "title_en": "Flex storefront — Dinkara Market",
-      "title_ku": "ڕووکاری فلێکس — مارکێتی دەنکارە",
-      "desc_ar": "واجهة فلكس بهوية كرونجي لماركت دنكارة.",
-      "desc_en": "Karwanchi-branded flex storefront for Dinkara Market.",
-      "desc_ku": "ڕووکاری فلێکسی کاروانچی بۆ مارکێتی دەنکارە."
+      "title_ar": "واجهة فلكس — ماركت دنگاره",
+      "title_en": "Flex storefront — Dangara Market",
+      "title_ku": "ڕووکاری فلێکس — مارکێتی دەنگارە",
+      "desc_ar": "واجهة فلكس بهوية كرونجي لماركت دنگاره.",
+      "desc_en": "Karwanchi-branded flex storefront for Dangara Market.",
+      "desc_ku": "ڕووکاری فلێکسی کاروانچی بۆ مارکێتی دەنگارە."
     },
     {
       "id": "karwanchi-razan-lightbox",
       "client": "karwanchi",
       "kind": "build",
       "cats": [
-        "flex",
-        "signg",
+        "lightbox",
         "featured-product"
       ],
-      "cat": "flex",
+      "cat": "lightbox",
       "year": "2026",
       "img": "works/karwanchi/karwanchi-razan-lightbox-01.jpg",
       "title_ar": "بوكس ضوئي — رزان سنتر K9",
@@ -1192,9 +1195,9 @@
       "title_ar": "لوحات طرقية — معرض ميديكو",
       "title_en": "Roadside signs — MEDICO Exhibition",
       "title_ku": "تابلۆی سەر ڕێگا — پێشانگای میدیکۆ",
-      "area_ar": "",
-      "area_en": "",
-      "area_ku": "",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
       "desc_ar": "سلسلة لوحات طرقية على امتداد الطريق المؤدي إلى المعرض الدولي للصحة، لتوجيه الزوار والتعريف بالحدث.",
       "desc_en": "A series of roadside signs along the approach to the international health exhibition, guiding visitors and announcing the event.",
       "desc_ku": "زنجیرە تابلۆیەک بە درێژایی ڕێگای پێشانگای نێودەوڵەتی تەندروستی."
@@ -1214,7 +1217,10 @@
       "title_ku": "باکگراوندی سپۆنسەران — پێشانگای میدیکۆ",
       "desc_ar": "خلفية رعاة كبيرة من الستيكر المطبوع على الفوم لأكبر معرض دولي للصحة في العراق وإقليم كردستان.",
       "desc_en": "Large sticker-on-foam sponsors backdrop for the largest international health exhibition in Iraq and Kurdistan.",
-      "desc_ku": "باکگراوندی گەورەی ستیکەر لەسەر فۆم بۆ گەورەترین پێشانگای تەندروستی لە عێراق و کوردستان."
+      "desc_ku": "باکگراوندی گەورەی ستیکەر لەسەر فۆم بۆ گەورەترین پێشانگای تەندروستی لە عێراق و کوردستان.",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر"
     },
     {
       "id": "medico-night-billboard",
@@ -1229,9 +1235,9 @@
       "title_ar": "بلبورد مضاء — معرض ميديكو",
       "title_en": "Lit billboard — MEDICO Exhibition",
       "title_ku": "بیلبۆردی ڕووناک — پێشانگای میدیکۆ",
-      "area_ar": "",
-      "area_en": "",
-      "area_ku": "",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
       "desc_ar": "بلبورد خارجي مضاء للإعلان عن موعد المعرض، واضح القراءة في ساعات الليل.",
       "desc_en": "Lit outdoor billboard announcing the exhibition dates, clearly legible at night.",
       "desc_ku": "بیلبۆردی دەرەکی ڕووناک بۆ ڕاگەیاندنی کاتی پێشانگاکە."
@@ -1252,7 +1258,7 @@
       "area_ar": "",
       "area_en": "",
       "area_ku": "",
-      "desc_ar": "واجهة فلكس مطبوعة بهوية كافين لـعبود ماركت، تجمع بين اسم المحل وحضور العلامة التجارية.",
+      "desc_ar": "واجهة فلكس مطبوعة بهوية كافين لعبود ماركت، تجمع بين اسم المحل وحضور العلامة التجارية.",
       "desc_en": "Kavin-branded flex storefront for Abood Market, pairing the shop name with the brand.",
       "desc_ku": "ڕووکاری فلێکسی کاڤین بۆ عەبوود مارکێت."
     },
@@ -1266,15 +1272,15 @@
       "cat": "flex",
       "year": "2026",
       "img": "works/pepsi/pepsi-luqman-01.jpg",
-      "title_ar": "واجهة فلكس — ماركت لقمان",
-      "title_en": "Flex storefront — Luqman Market",
-      "title_ku": "ڕووکاری فلێکس — مارکێتی لوقمان",
+      "title_ar": "واجهة فلكس — ماركت لوڤان",
+      "title_en": "Flex storefront — Lovan Market",
+      "title_ku": "ڕووکاری فلێکس — مارکێتی لۆڤان",
       "area_ar": "",
       "area_en": "",
       "area_ku": "",
-      "desc_ar": "واجهة فلكس مطبوعة بهوية بيبسي لـماركت لقمان، تجمع بين اسم المحل وحضور العلامة التجارية.",
-      "desc_en": "Pepsi-branded flex storefront for Luqman Market, pairing the shop name with the brand.",
-      "desc_ku": "ڕووکاری فلێکسی پێپسی بۆ مارکێتی لوقمان."
+      "desc_ar": "واجهة فلكس مطبوعة بهوية بيبسي لماركت لوڤان، تجمع بين اسم المحل وحضور العلامة التجارية.",
+      "desc_en": "Pepsi-branded flex storefront for Lovan Market, pairing the shop name with the brand.",
+      "desc_ku": "ڕووکاری فلێکسی پێپسی بۆ مارکێتی لۆڤان."
     },
     {
       "id": "doritos-rayhana",
@@ -1292,7 +1298,7 @@
       "area_ar": "",
       "area_en": "",
       "area_ku": "",
-      "desc_ar": "واجهة فلكس مطبوعة بهوية دوريتوس لـأسواق ريحانة، تجمع بين اسم المحل وحضور العلامة التجارية.",
+      "desc_ar": "واجهة فلكس مطبوعة بهوية دوريتوس لأسواق ريحانة، تجمع بين اسم المحل وحضور العلامة التجارية.",
       "desc_en": "Doritos-branded flex storefront for Rayhana Markets.",
       "desc_ku": "ڕووکاری فلێکسی دۆریتۆس بۆ بازاڕی ڕەیحانە."
     },
@@ -1311,7 +1317,7 @@
       "title_ar": "واجهة فلكس — مركز النور للتسوق",
       "title_en": "Flex storefront — Al-Noor Shopping Center",
       "title_ku": "ڕووکاری فلێکس — سەنتەری نوور",
-      "desc_ar": "واجهة فلكس مطبوعة بهوية كوكاكولا لـمركز النور للتسوق، تجمع بين اسم المحل وحضور العلامة التجارية.",
+      "desc_ar": "واجهة فلكس مطبوعة بهوية كوكاكولا لمركز النور للتسوق، تجمع بين اسم المحل وحضور العلامة التجارية.",
       "desc_en": "Coca-Cola-branded flex storefront for Al-Noor Shopping Center.",
       "desc_ku": "ڕووکاری فلێکسی کۆکاکۆلا بۆ سەنتەری نوور."
     },
@@ -1366,12 +1372,12 @@
       "year": "2026",
       "img": "works/cocacola/cocacola-shutters-01.jpg",
       "title_ar": "ميش كيبنات — كوكاكولا، هلا ماركت",
-      "title_en": "Shutter stickers — Coca-Cola, Hala Market",
-      "title_ku": "ستیکەری دەرگا — کۆکاکۆلا، هەلا مارکێت",
+      "title_en": "Shutter mesh — Coca-Cola, Hala Market",
+      "title_ku": "مێشی دەرگا — کۆکاکۆلا، هەلا مارکێت",
       "area_ar": "الموصل",
       "desc_ar": "ميش مطبوع على أبواب المحلات المعدنية يحوّلها إلى مساحة إعلانية متصلة حتى خارج ساعات العمل.",
-      "desc_en": "Printed stickers on metal shop shutters, turning them into a continuous ad surface even after hours.",
-      "desc_ku": "ستیکەری چاپکراو لەسەر دەرگای ئاسنینی دووکانەکان.",
+      "desc_en": "Printed mesh on metal shop shutters, turning them into a continuous ad surface even after hours.",
+      "desc_ku": "مێشی چاپکراو لەسەر دەرگای کانزایی دووکانەکان کە دەیکاتە ڕووی ڕیکلام.",
       "area_en": "Mosul",
       "area_ku": "موسڵ"
     },
