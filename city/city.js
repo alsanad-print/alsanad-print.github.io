@@ -34,10 +34,10 @@ let box = [0, 0, 1, 1];
 function size() { const r = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * r; cv.height = cv.clientHeight * r; drawn = -1; }
 
 /* ---- scroll position -> frame, eased so a wheel notch plays the frames in between */
-let cur = 0, drawn = -1, at = -1;
+let cur = 0, drawn = -1, at = -1, last = 0;
 function target() { const u = Math.min(total, Math.max(0, scrollY / walkUnit())), i = Math.min(STOPS - 1, Math.floor(u / (TRAVEL + DWELL))), r = u - i * (TRAVEL + DWELL); return Math.min(N - 1, i * SEG + (r <= DWELL ? 0 : (r - DWELL) / TRAVEL * SEG)); }
-function tick() {
-  const g = target(); cur = calm ? Math.round(g / SEG) * SEG : Math.abs(g - cur) < .3 ? g : cur + (g - cur) * .16;
+function tick(now) {
+  const g = target(), ease = 1 - Math.exp(-Math.min(250, now - last) / 95); last = now; cur = calm ? Math.round(g / SEG) * SEG : Math.abs(g - cur) < .3 ? g : cur + (g - cur) * ease;
   const f = Math.round(cur), n = near(f);
   if (n >= 0 && n !== drawn) { drawn = n; const x = im[n], w = cv.width, h = cv.height, k = Math.max(w / x.naturalWidth, h / x.naturalHeight), W = x.naturalWidth * k, H = x.naturalHeight * k; box = [(w - W) / 2 / w, (h - H) / 2 / h, W / w, H / h]; cx.imageSmoothingQuality = 'high'; cx.drawImage(x, box[0] * w, box[1] * h, W, H); }
   const s = Math.round(cur / SEG), on = Math.abs(cur - s * SEG) < 5; if ((on ? s : -1) !== at) { at = on ? s : -1; show(s, on); } else if (on) hot(s);
