@@ -1,8 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /works-admin.html
-Disallow: /ops-k7x2q9/
-Disallow: /aziz/
 
 Sitemap: https://alsanad-print.github.io/sitemap.xml

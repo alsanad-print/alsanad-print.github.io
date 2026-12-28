@@ -118,6 +118,9 @@ let D = { categories: [], works: [], clients: [] };
 const t = k => T[lang][k] ?? T.ar[k] ?? '';
 const catsOf = w => (w.cats && w.cats.length ? w.cats : (w.cat ? [w.cat] : []));
 const imgsOf = w => [w.img, ...(w.images || [])].filter(Boolean);
+// light WebP copy of a work photo; falls back to the original when no copy exists yet
+const thumb = s => /^works\/(?!_t\/).+\.jpe?g$/i.test(s) ? s.replace(/^works\//, 'works/_t/').replace(/\.jpe?g$/i, '.webp') : s;
+document.addEventListener('error', e => { const im = e.target; if (im.tagName === 'IMG' && im.dataset.full) { im.src = im.dataset.full; im.removeAttribute('data-full'); } }, true);
 const clientOf = w => D.clients.find(c => c.id === w.client);
 const cName = c => c ? field(c, 'name', lang) : '';
 let LB = { list: [], i: 0 };
@@ -153,11 +156,11 @@ function renderHero() {
   const imgs = D.works.flatMap(w => imgsOf(w).slice(0, 2));
   if (!imgs.length) return;
   const cols = innerWidth < 600 ? 3 : 5;
-  const per = Math.max(4, Math.ceil(imgs.length / cols));
+  const per = innerWidth < 600 ? 4 : 5;  // a few photos per column is enough for the moving backdrop
   let html = '';
   for (let c = 0; c < cols; c++) {
-    const set = []; for (let i = 0; i < per; i++) set.push(imgs[(c * per + i * 3 + c) % imgs.length]);
-    const cells = set.map(s => `<img src="${esc(s)}" alt="" loading="${c < 2 ? 'eager' : 'lazy'}">`).join('');
+    const set = []; for (let i = 0; i < per; i++) set.push(imgs[Math.floor((c * per + i) * imgs.length / (cols * per)) % imgs.length]);
+    const cells = set.map(s => `<img src="${esc(thumb(s))}" data-full="${esc(s)}" alt="" decoding="async">`).join('');
     html += `<div class="hero-col ${c % 2 ? 'down' : ''}" style="--dur:${55 + c * 9}s">${cells}${cells}</div>`;
   }
   $('#heroCols').innerHTML = html;
@@ -182,7 +185,7 @@ function renderServices() {
 }
 
 function cardHTML(it, idx) {
-  return `<div class="card" data-i="${idx}"><img src="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy">
+  return `<div class="card" data-i="${idx}"><img src="${esc(thumb(it.src))}" data-full="${esc(it.src)}" alt="${esc(it.title)}" loading="lazy" decoding="async">
     ${it.cat ? `<span class="tag">${esc(it.cat)}</span>` : ''}
     <div class="cap"><small>${esc(it.client)}</small><b>${esc(it.title)}</b></div></div>`;
 }

@@ -298,6 +298,8 @@ const I = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const R = p => p && !/^(https?:|data:|\/)/.test(p) ? '../' + p : p; // asset paths are stored relative to site root
+const TH = p => R(/^works\/(?!_t\/).+\.jpe?g$/i.test(p) ? p.replace(/^works\//, 'works/_t/').replace(/\.jpe?g$/i, '.webp') : p);
+document.addEventListener('error', e => { const im = e.target; if (im.tagName === 'IMG' && im.dataset.full) { im.src = im.dataset.full; im.removeAttribute('data-full'); } }, true);
 
 let lang = 'ar'; try { const l = localStorage.getItem('alsanad-lang'); if (LANGS.some(x => x.id === l)) lang = l; } catch (e) {}
 let D = { categories: CATEGORIES, clients: [], works: [] };
@@ -335,7 +337,7 @@ function miniLogo(c) {
 function card(w) {
   const c = clientOf(w), k = kindOf(w);
   return `<a class="pc fade-in" href="#p-${esc(w.id)}">
-    <div class="ph"><img src="${esc(R(w.img))}" alt="${esc(field(w, 'title', lang))}" loading="lazy">
+    <div class="ph"><img src="${esc(TH(w.img))}" data-full="${esc(R(w.img))}" alt="${esc(field(w, 'title', lang))}" loading="lazy">
       <div class="badges"><span class="bd ${k}">${t(k)}</span>${w.before ? `<span class="bd">${I.ba}${t('before')}/${t('after')}</span>` : ''}${w.video ? `<span class="bd">${I.play}${t('video')}</span>` : ''}</div></div>
     <div class="body">${c ? `<div class="cl">${miniLogo(c)}<span>${esc(cName(c))}</span></div>` : ''}
       <h3>${esc(field(w, 'title', lang))}</h3>
