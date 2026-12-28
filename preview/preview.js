@@ -166,6 +166,7 @@ $('#wa').onclick = async () => {
   const w = window.open('', '_blank'); await save(); $('#hint').textContent = t('sent'); count('preview-whatsapp'); const u = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`; if (w) w.location = u; else location.href = u;
 };
 (async () => {
+  try { const n0 = new URLSearchParams(location.search).get('name'); if (n0) $('#name').value = S.name = n0.slice(0, 28); } catch (e) {}
   ui(); const n = load('../assets/preview/night.webp').then(i => { IMG.night = i; draw(); }), d = load('../assets/preview/day.webp').then(i => { IMG.day = i; draw(); }); load('../assets/logo-secondary-white.png').then(i => { IMG.logo = i; draw(); });
   font(); document.fonts.load('700 30px "Noto Kufi Arabic"', 'اب').then(draw, () => {}); await Promise.allSettled([n, d]);
 })();
