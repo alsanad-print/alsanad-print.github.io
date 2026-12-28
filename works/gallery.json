@@ -62,12 +62,6 @@
       "ku": "تابلۆی ڕێنمایی و سەلامەتی"
     },
     {
-      "id": "print",
-      "ar": "مطبوعات تجارية",
-      "en": "Commercial print",
-      "ku": "چاپەمەنی بازرگانی"
-    },
-    {
       "id": "business-cards",
       "ar": "بطاقات الأعمال",
       "en": "Business cards",
@@ -143,7 +137,7 @@
       "cat": "raised-signs",
       "year": "2026",
       "img": "works/alsaqi/02-interior-wall-sign.jpg",
-      "title_ar": "لوحة الواجهة الداخلية",
+      "title_ar": "لوحة الواجهة الداخلية - الساقي",
       "title_en": "Interior brand wall sign",
       "title_ku": "تابلۆی دیواری ناوەوە",
       "area_ar": "الموصل",
@@ -509,7 +503,6 @@
       "kind": "build",
       "cats": [
         "lit-letters",
-        "lightbox",
         "featured-product"
       ],
       "cat": "lit-letters",
@@ -540,8 +533,7 @@
       "desc_ar": "ستاندا رول أب بتصميم يعرض خدمات تطبيق الساقي.",
       "desc_en": "Two roll-up banners presenting the Al-Saqi app services.",
       "images": [
-        "works/alsaqi/03-roll-ups-2.jpg",
-        "works/alsaqi/03-roll-ups-3.jpg"
+        "works/alsaqi/03-roll-ups-2.jpg"
       ],
       "cats": [
         "roll-ups"
@@ -623,9 +615,6 @@
       "cat": "lit-letters",
       "year": "2026",
       "img": "works/vivo/01-sanad-center-night.jpg",
-      "images": [
-        "works/vivo/02-sanad-center-front.jpg"
-      ],
       "title_ar": "واجهة vivo — سنتر سند",
       "title_en": "vivo storefront — Sanad Center",
       "title_ku": "ڕووکاری vivo — سەنتەر سەنەد",
@@ -1692,5 +1681,5 @@
       "strip": false
     }
   ],
-  "updated": "2026-12-28T13:28:56.557Z"
+  "updated": "2026-12-28T13:39:46.151Z"
 }
