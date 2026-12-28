@@ -766,7 +766,9 @@
       "area_ar": "الموصل",
       "desc_ar": "فلكس مع حديد + منتج بارز",
       "desc_en": "Fabrication and installation of raised shop-name letters above a no:1 branded flex front.",
-      "desc_ku": "دروستکردن و دامەزراندنی پیتی بەرجەستە لەسەر ڕووکاری فلێکسی نەمبەر وەن."
+      "desc_ku": "دروستکردن و دامەزراندنی پیتی بەرجەستە لەسەر ڕووکاری فلێکسی نەمبەر وەن.",
+      "area_en": "Mosul",
+      "area_ku": "موسڵ"
     },
     {
       "id": "no1-dijla",
@@ -1113,10 +1115,12 @@
       "title_ar": "ساينج فلكس — كرونجي K9",
       "title_en": "Interior wall graphic — Karwanchi K9",
       "title_ku": "وێنەی دیواری ناوەوە — کاروانچی K9",
-      "area_ar": "اربيل",
+      "area_ar": "أربيل",
       "desc_ar": "جدارية داخلية لمشروب الطاقة K9 فلكس ساينج",
       "desc_en": "Interior wall graphic for K9 energy drink, giving the point of sale a strong in-store presence.",
-      "desc_ku": "وێنەی دیواری ناوەوە بۆ خواردنەوەی وزەی K9 لە ناو فرۆشگا."
+      "desc_ku": "وێنەی دیواری ناوەوە بۆ خواردنەوەی وزەی K9 لە ناو فرۆشگا.",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر"
     },
     {
       "id": "karwanchi-storefront",
@@ -1369,7 +1373,9 @@
       "area_ar": "الموصل",
       "desc_ar": "ميش مطبوع على أبواب المحلات المعدنية يحوّلها إلى مساحة إعلانية متصلة حتى خارج ساعات العمل.",
       "desc_en": "Printed stickers on metal shop shutters, turning them into a continuous ad surface even after hours.",
-      "desc_ku": "ستیکەری چاپکراو لەسەر دەرگای ئاسنینی دووکانەکان."
+      "desc_ku": "ستیکەری چاپکراو لەسەر دەرگای ئاسنینی دووکانەکان.",
+      "area_en": "Mosul",
+      "area_ku": "موسڵ"
     },
     {
       "id": "cocacola-plexi-header",
@@ -1387,7 +1393,9 @@
       "area_ar": "الموصل",
       "desc_ar": "هيدر داخلي من البلاكسي بشعار كوكاكولا المجسم فوق منطقة العرض داخل المتجر.",
       "desc_en": "Interior plexiglass header with a dimensional Coca-Cola logo above the in-store display.",
-      "desc_ku": "هێدەری ناوەوە لە پلێکسی بە لۆگۆی بەرجەستەی کۆکاکۆلا."
+      "desc_ku": "هێدەری ناوەوە لە پلێکسی بە لۆگۆی بەرجەستەی کۆکاکۆلا.",
+      "area_en": "Mosul",
+      "area_ku": "موسڵ"
     },
     {
       "id": "puck-galaxy-header",
@@ -1405,7 +1413,9 @@
       "area_ar": "الموصل",
       "desc_ar": "هيدر داخلي ممتد فوق ثلاجات العرض بهويتي بوك وغالاكسي.",
       "desc_en": "Long interior header above the display fridges in Puck and Galaxy branding.",
-      "desc_ku": "هێدەری ناوەوە لەسەر سەلاجەکان بە ناسنامەی پوک و گالاکسی."
+      "desc_ku": "هێدەری ناوەوە لەسەر سەلاجەکان بە ناسنامەی پوک و گالاکسی.",
+      "area_en": "Mosul",
+      "area_ku": "موسڵ"
     },
     {
       "id": "bloom-stand",
@@ -1420,10 +1430,337 @@
       "title_ar": "ستاند عرض — مركز بلوم للتجميل",
       "title_en": "Display stand — Bloom Beauty Center",
       "title_ku": "ستاندی نمایش — سەنتەری بلووم",
-      "area_ar": "اربيل",
+      "area_ar": "أربيل",
       "desc_ar": "ستاند عرض أبيض متعدد الرفوف مصمم ومصنّع لمدخل مركز بلوم للتجميل.",
       "desc_en": "Multi-tier white display stand designed and built for the entrance of Bloom Beauty Center.",
-      "desc_ku": "ستاندی نمایشی سپی چەند ڕەفە بۆ دەرگای سەنتەری بلووم."
+      "desc_ku": "ستاندی نمایشی سپی چەند ڕەفە بۆ دەرگای سەنتەری بلووم.",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر"
+    },
+    {
+      "id": "amc-storefront",
+      "client": "amc",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2026",
+      "img": "works/amc/amc-storefront-01.jpg",
+      "title_ar": "حروف ضوئية بارزة — المجمع الطبي الأمريكي",
+      "title_en": "Illuminated raised letters — American Medical Complex",
+      "title_ku": "پیتی ڕووناکی بەرجەستە — کۆمەڵگای پزیشکی ئەمریکی",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "تصنيع وتركيب حروف ضوئية بارزة باللغتين العربية والكردية يتوسطها شعار المجمع، على امتداد واجهة المبنى.",
+      "desc_en": "Illuminated raised letters in Arabic and Kurdish with the AMC logo at the centre, spanning the building front.",
+      "desc_ku": "پیتی ڕووناکی بەرجەستە بە عەرەبی و کوردی لەگەڵ لۆگۆی کۆمەڵگاکە، بە درێژایی ڕووی بیناکە."
+    },
+    {
+      "id": "ali-moda-storefront",
+      "client": "ali-moda",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2026",
+      "img": "works/ali-moda/ali-moda-storefront-01.jpg",
+      "title_ar": "حروف ضوئية بارزة — علي مودا",
+      "title_en": "Illuminated raised letters — Ali Moda",
+      "title_ku": "پیتی ڕووناکی بەرجەستە — عەلی مۆدا",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "حروف ضوئية بارزة باللون الأصفر مع شعار دائري للمحل، بحضور واضح ليلاً.",
+      "desc_en": "Yellow illuminated raised letters with a round shop emblem, clearly visible at night.",
+      "desc_ku": "پیتی ڕووناکی بەرجەستەی زەرد لەگەڵ لۆگۆی بازنەیی دوکانەکە، بە شەو بە ڕوونی دیارە."
+    },
+    {
+      "id": "almalika-storefront",
+      "client": "almalika",
+      "kind": "build",
+      "cats": [
+        "flex",
+        "signg"
+      ],
+      "cat": "flex",
+      "year": "2026",
+      "img": "works/almalika/almalika-storefront-01.jpg",
+      "title_ar": "واجهة فلكس — الملكة للأقمشة والستائر",
+      "title_en": "Flex storefront — Al-Malika Fabrics & Curtains",
+      "title_ku": "ڕووکاری فلێکس — ئەلمەلیکە بۆ قوماش و پەردە",
+      "area_ar": "كركوك",
+      "area_en": "Kirkuk",
+      "area_ku": "کەرکووک",
+      "desc_ar": "واجهة فلكس مطبوعة تعرض اسم المحل وعنوانه ونماذج من الستائر.",
+      "desc_en": "Printed flex storefront showing the shop name, address and curtain samples.",
+      "desc_ku": "ڕووکاری فلێکسی چاپکراو کە ناوی دوکان و ناونیشان و نموونەی پەردەکان پیشان دەدات."
+    },
+    {
+      "id": "baghi-bokan-storefront",
+      "client": "baghi-bokan",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2026",
+      "img": "works/baghi-bokan/baghi-bokan-storefront-01.jpg",
+      "title_ar": "حروف ضوئية بارزة — صيدلية باغي بوكان",
+      "title_en": "Illuminated raised letters — Baghi Bokan Pharmacy",
+      "title_ku": "پیتی ڕووناکی بەرجەستە — دەرمانخانەی باغی بۆکان",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "حروف ضوئية بارزة بيضاء باللغتين العربية والكردية مع رمز الصليب الأحمر اللون، على واجهة بطول الصيدلية.",
+      "desc_en": "White illuminated raised letters in Arabic and Kurdish with red pharmacy crosses, running the full length of the front.",
+      "desc_ku": "پیتی ڕووناکی بەرجەستەی سپی بە عەرەبی و کوردی لەگەڵ هێمای خاچی سوور، بە درێژایی ڕووی دەرمانخانەکە."
+    },
+    {
+      "id": "sorav-storefront",
+      "client": "sorav",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2026",
+      "img": "works/sorav/sorav-storefront-01.jpg",
+      "title_ar": "حروف ضوئية بارزة — صيدلية سوراف",
+      "title_en": "Illuminated raised letters — Sorav Pharmacy",
+      "title_ku": "پیتی ڕووناکی بەرجەستە — دەرمانخانەی سۆراڤ",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "حروف ضوئية بارزة باللونين الأخضر والأصفر على خلفية داكنة تمنح اسم الصيدلية وضوحاً عالياً.",
+      "desc_en": "Green and yellow illuminated raised letters on a dark background, giving the pharmacy name strong legibility.",
+      "desc_ku": "پیتی ڕووناکی بەرجەستە بە ڕەنگی سەوز و زەرد لەسەر پاشبنەمای تاریک."
+    },
+    {
+      "id": "aqarat-letters",
+      "client": "aqarat",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2026",
+      "img": "works/aqarat/aqarat-letters-01.jpg",
+      "title_ar": "حروف ضوئية بارزة — عقارات",
+      "title_en": "Illuminated raised letters — Aqarat",
+      "title_ku": "پیتی ڕووناکی بەرجەستە — عەقارات",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "حروف بارزة بإضاءة بيضاء محيطة، إلى جانب حروف بوجه أحمر مضيء بالكامل.",
+      "desc_en": "Raised letters outlined in white light, beside letters with a fully lit red face.",
+      "desc_ku": "پیتی بەرجەستە بە ڕووناکی سپی لە دەورووبەری، لەگەڵ پیتی ڕوو سووری تەواو ڕووناک."
+    },
+    {
+      "id": "media2-billboard",
+      "client": "media2",
+      "kind": "build",
+      "cats": [
+        "billboards"
+      ],
+      "cat": "billboards",
+      "year": "2026",
+      "img": "works/media2/media2-billboard-01.jpg",
+      "title_ar": "بلبورد خارجي — مطعم سلطنة ميديا 2",
+      "title_en": "Outdoor billboard — Saltanati Media 2 Restaurant",
+      "title_ku": "بیلبۆردی دەرەکی — چێشتخانەی سەڵتەنەتی میدیا 2",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "بلبورد عمودي عند مدخل المطعم، مثبت على أعمدة معدنية ومزوّد بكشافات للإنارة الليلية.",
+      "desc_en": "Vertical billboard at the restaurant entrance, mounted on steel posts with floodlights for the night.",
+      "desc_ku": "بیلبۆردی ستوونی لە دەروازەی چێشتخانەکە، لەسەر ستوونی ئاسن لەگەڵ پرۆژێکتەر بۆ شەو."
+    },
+    {
+      "id": "gallay-rihan-mesh",
+      "client": "gallay-rihan",
+      "kind": "build",
+      "cats": [
+        "mesh-sticker"
+      ],
+      "cat": "mesh-sticker",
+      "year": "2026",
+      "img": "works/gallay-rihan/gallay-rihan-mesh-01.jpg",
+      "title_ar": "ميش واجهة زجاجية — عيادة ومختبر گەڵای ڕیحان",
+      "title_en": "Window mesh — Gallay Rihan Clinic & Laboratory",
+      "title_ku": "مێشی ڕووی شووشە — نۆرینگە و تاقیگەی گەڵای ڕیحان",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "ميش مطبوع يغطي الواجهة الزجاجية كاملة ويعرض خدمات العيادة والمختبر وبيانات التواصل.",
+      "desc_en": "Printed mesh covering the full glass front with the clinic and laboratory services and contact details.",
+      "desc_ku": "مێشی چاپکراو کە تەواوی ڕووی شووشەکە دادەپۆشێت و خزمەتگوزارییەکان و ژمارەی پەیوەندی پیشان دەدات."
+    },
+    {
+      "id": "ranya-cars-storefront",
+      "client": "ranya-cars",
+      "kind": "build",
+      "cats": [
+        "raised-signs"
+      ],
+      "cat": "raised-signs",
+      "year": "2026",
+      "img": "works/ranya-cars/ranya-cars-storefront-01.jpg",
+      "title_ar": "حروف بارزة — معرض رانية للسيارات",
+      "title_en": "Raised letters — Ranya Cars",
+      "title_ku": "پیتی بەرجەستە — پێشانگای ڕانیە بۆ ئۆتۆمبێل",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "حروف بارزة حمراء باللغتين العربية والكردية على امتداد واجهة المعرض.",
+      "desc_en": "Red raised letters in Arabic and Kurdish across the showroom front.",
+      "desc_ku": "پیتی بەرجەستەی سوور بە عەرەبی و کوردی بە درێژایی ڕووی پێشانگاکە."
+    },
+    {
+      "id": "karash-storefront",
+      "client": "karash",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2026",
+      "img": "works/karash/karash-storefront-01.jpg",
+      "images": [
+        "works/karash/karash-storefront-01.jpg",
+        "works/karash/karash-storefront-02.jpg"
+      ],
+      "title_ar": "حروف ضوئية بارزة — شركة كاره ش",
+      "title_en": "Illuminated raised letters — Karash Company",
+      "title_ku": "پیتی ڕووناکی بەرجەستە — کۆمپانیای کارەش",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "حروف ضوئية بارزة باللون الأزرق للاسم الإنكليزي أعلى الواجهة والاسم الكردي فوق المدخل.",
+      "desc_en": "Blue illuminated raised letters: the English name on the facade and the Kurdish name above the entrance.",
+      "desc_ku": "پیتی ڕووناکی بەرجەستەی شین: ناوی ئینگلیزی لەسەر ڕووکار و ناوی کوردی لەسەر دەروازە."
+    },
+    {
+      "id": "crown-storefront",
+      "client": "crown",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2026",
+      "img": "works/crown/crown-storefront-01.jpg",
+      "title_ar": "حروف ضوئية بارزة — كراون لتصوير المواليد",
+      "title_en": "Illuminated raised letters — Crown Newborn Photography",
+      "title_ku": "پیتی ڕووناکی بەرجەستە — کراون بۆ وێنەگرتن",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "حروف ضوئية بارزة بيضاء مع تاج ذهبي على خلفية سوداء أعلى واجهة الاستوديو.",
+      "desc_en": "White illuminated raised letters with a gold crown on a black fascia above the studio.",
+      "desc_ku": "پیتی ڕووناکی بەرجەستەی سپی لەگەڵ تاجی زێڕین لەسەر پاشبنەمای ڕەش."
+    },
+    {
+      "id": "ali-style-lightbox",
+      "client": "ali-style",
+      "kind": "build",
+      "cats": [
+        "lightbox"
+      ],
+      "cat": "lightbox",
+      "year": "2026",
+      "img": "works/ali-style/ali-style-lightbox-01.jpg",
+      "title_ar": "بوكس ضوئي — حلاقة علي ستايل 2",
+      "title_en": "Light box — Ali Style 2 Barbershop",
+      "title_ku": "بۆکسی ڕووناکی — سەرتاشخانەی عەلی ستایل 2",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "بوكس ضوئي عمودي كبير بإضاءة داخلية عند مدخل الصالون.",
+      "desc_en": "Large vertical light box with internal lighting at the barbershop entrance.",
+      "desc_ku": "بۆکسی ڕووناکی ستوونی گەورە بە ڕووناکی ناوەکی لە دەروازەی سەرتاشخانەکە."
+    },
+    {
+      "id": "dlc-storefront",
+      "client": "dlc",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2026",
+      "img": "works/dlc/dlc-storefront-01.jpg",
+      "title_ar": "حروف ضوئية بارزة — معرض DLC",
+      "title_en": "Illuminated raised letters — DLC Showroom",
+      "title_ku": "پیتی ڕووناکی بەرجەستە — پێشانگای DLC",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "شعار DLC بحروف ضوئية بارزة تتصدر واجهة المعرض ليلاً.",
+      "desc_en": "The DLC logo in illuminated raised letters leading the showroom front at night.",
+      "desc_ku": "لۆگۆی DLC بە پیتی ڕووناکی بەرجەستە لەسەر ڕووی پێشانگاکە بە شەو."
+    },
+    {
+      "id": "canbebe-stand",
+      "client": "canbebe",
+      "kind": "build",
+      "cats": [
+        "rollup"
+      ],
+      "cat": "rollup",
+      "year": "2026",
+      "img": "works/canbebe/canbebe-stand-01.jpg",
+      "title_ar": "ستاند عرض مضيء — كان بيبي",
+      "title_en": "Illuminated display stand — Canbebe",
+      "title_ku": "ستاندی نمایشی ڕووناک — کان بەیبی",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "ستاند عرض أرضي بأرفف مضيئة وشعار مجسّم على شكل قلب، داخل المتجر.",
+      "desc_en": "Floor display stand with lit shelves and a dimensional heart-shaped logo, inside the store.",
+      "desc_ku": "ستاندی نمایشی زەوی بە ڕەفەی ڕووناک و لۆگۆی بەرجەستەی شێوە دڵ، لە ناو فرۆشگا."
+    },
+    {
+      "id": "evolac-corner",
+      "client": "evolac",
+      "kind": "build",
+      "cats": [
+        "rollup"
+      ],
+      "cat": "rollup",
+      "year": "2026",
+      "img": "works/evolac/evolac-corner-01.jpg",
+      "title_ar": "ركن عرض متكامل — إيفولاك",
+      "title_en": "Branded display corner — Evolac",
+      "title_ku": "گۆشەی نمایشی تەواو — ئیڤۆلاک",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "ركن عرض متكامل بهوية إيفولاك، بترويسة علوية ومجسمات مضيئة وأرفف بإنارة خلفية.",
+      "desc_en": "Complete Evolac-branded corner with a header, illuminated cut-outs and backlit shelving.",
+      "desc_ku": "گۆشەیەکی تەواو بە ناسنامەی ئیڤۆلاک، لەگەڵ هێدەر و پارچەی بەرجەستەی ڕووناک و ڕەفەی ڕووناک."
+    },
+    {
+      "id": "evolac-stand",
+      "client": "evolac",
+      "kind": "build",
+      "cats": [
+        "rollup"
+      ],
+      "cat": "rollup",
+      "year": "2026",
+      "img": "works/evolac/evolac-stand-01.jpg",
+      "title_ar": "ستاند عرض مضيء — إيفولاك",
+      "title_en": "Illuminated display stand — Evolac",
+      "title_ku": "ستاندی نمایشی ڕووناک — ئیڤۆلاک",
+      "area_ar": "أربيل",
+      "area_en": "Erbil",
+      "area_ku": "هەولێر",
+      "desc_ar": "ستاند عرض أرضي بستة أرفف مضيئة ومجسمات بارزة لعلبة المنتج وشخصية العلامة.",
+      "desc_en": "Six-shelf illuminated floor stand with dimensional product-tin and mascot cut-outs.",
+      "desc_ku": "ستاندی نمایشی زەوی بە شەش ڕەفەی ڕووناک لەگەڵ پارچەی بەرجەستەی قوتووی بەرهەم و کارەکتەری براندەکە."
     }
   ],
   "clients": [
@@ -1677,6 +2014,171 @@
       "sector_ar": "مركز تجميل",
       "sector_en": "Beauty center",
       "sector_ku": "سەنتەری جوانکاری",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "amc",
+      "name_ar": "المجمع الطبي الأمريكي",
+      "name_en": "American Medical Complex",
+      "name_ku": "کۆمەڵگای پزیشکی ئەمریکی",
+      "sector_ar": "مجمع طبي",
+      "sector_en": "Medical complex",
+      "sector_ku": "کۆمەڵگای پزیشکی",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "ali-moda",
+      "name_ar": "علي مودا",
+      "name_en": "Ali Moda",
+      "name_ku": "عەلی مۆدا",
+      "sector_ar": "أزياء وملابس",
+      "sector_en": "Fashion & clothing",
+      "sector_ku": "جلوبەرگ",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "almalika",
+      "name_ar": "الملكة للأقمشة والستائر",
+      "name_en": "Al-Malika Fabrics & Curtains",
+      "name_ku": "ئەلمەلیکە بۆ قوماش و پەردە",
+      "sector_ar": "أقمشة وستائر",
+      "sector_en": "Fabrics & curtains",
+      "sector_ku": "قوماش و پەردە",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "baghi-bokan",
+      "name_ar": "صيدلية باغي بوكان",
+      "name_en": "Baghi Bokan Pharmacy",
+      "name_ku": "دەرمانخانەی باغی بۆکان",
+      "sector_ar": "صيدلية",
+      "sector_en": "Pharmacy",
+      "sector_ku": "دەرمانخانە",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "sorav",
+      "name_ar": "صيدلية سوراف",
+      "name_en": "Sorav Pharmacy",
+      "name_ku": "دەرمانخانەی سۆراڤ",
+      "sector_ar": "صيدلية",
+      "sector_en": "Pharmacy",
+      "sector_ku": "دەرمانخانە",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "aqarat",
+      "name_ar": "عقارات",
+      "name_en": "Aqarat (Real Estate)",
+      "name_ku": "عەقارات",
+      "sector_ar": "مكتب عقارات",
+      "sector_en": "Real-estate office",
+      "sector_ku": "نووسینگەی خانووبەرە",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "media2",
+      "name_ar": "مطعم سلطنة ميديا 2",
+      "name_en": "Saltanati Media 2 Restaurant",
+      "name_ku": "چێشتخانەی سەڵتەنەتی میدیا 2",
+      "sector_ar": "مطعم",
+      "sector_en": "Restaurant",
+      "sector_ku": "چێشتخانە",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "gallay-rihan",
+      "name_ar": "عيادة ومختبر گەڵای ڕیحان",
+      "name_en": "Gallay Rihan Clinic & Laboratory",
+      "name_ku": "نۆرینگە و تاقیگەی گەڵای ڕیحان",
+      "sector_ar": "عيادة ومختبر",
+      "sector_en": "Clinic & laboratory",
+      "sector_ku": "نۆرینگە و تاقیگە",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "ranya-cars",
+      "name_ar": "معرض رانية للسيارات",
+      "name_en": "Ranya Cars",
+      "name_ku": "پێشانگای ڕانیە بۆ ئۆتۆمبێل",
+      "sector_ar": "معرض سيارات",
+      "sector_en": "Car showroom",
+      "sector_ku": "پێشانگای ئۆتۆمبێل",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "karash",
+      "name_ar": "شركة كاره ش",
+      "name_en": "Karash Company",
+      "name_ku": "کۆمپانیای کارەش",
+      "sector_ar": "شركة تجارية",
+      "sector_en": "Trading company",
+      "sector_ku": "کۆمپانیای بازرگانی",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "crown",
+      "name_ar": "كراون لتصوير المواليد",
+      "name_en": "Crown Newborn Photography",
+      "name_ku": "کراون بۆ وێنەگرتنی مناڵی ساوا",
+      "sector_ar": "استوديو تصوير",
+      "sector_en": "Photography studio",
+      "sector_ku": "ستۆدیۆی وێنەگرتن",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "ali-style",
+      "name_ar": "حلاقة علي ستايل 2",
+      "name_en": "Ali Style 2 Barbershop",
+      "name_ku": "سەرتاشخانەی عەلی ستایل 2",
+      "sector_ar": "صالون حلاقة",
+      "sector_en": "Barbershop",
+      "sector_ku": "سەرتاشخانە",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "dlc",
+      "name_ar": "DLC",
+      "name_en": "DLC",
+      "name_ku": "DLC",
+      "sector_ar": "أجهزة منزلية",
+      "sector_en": "Home appliances",
+      "sector_ku": "کەلوپەلی ناوماڵ",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "canbebe",
+      "name_ar": "كان بيبي",
+      "name_en": "Canbebe",
+      "name_ku": "کان بەیبی",
+      "sector_ar": "حفاضات ومستلزمات أطفال",
+      "sector_en": "Baby diapers & care",
+      "sector_ku": "پێداویستی منداڵان",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "evolac",
+      "name_ar": "إيفولاك",
+      "name_en": "Evolac",
+      "name_ku": "ئیڤۆلاک",
+      "sector_ar": "حليب أطفال",
+      "sector_en": "Infant & growing-up milk",
+      "sector_ku": "شیری منداڵان",
       "logo": "",
       "strip": false
     }
