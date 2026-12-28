@@ -15,7 +15,7 @@ const ghH=t=>({Authorization:'Bearer '+t,Accept:'application/vnd.github+json','X
 const log=(env,u,a)=>env.DB.prepare('INSERT INTO log VALUES(?,?,?)').bind(Date.now(),u,a.slice(0,200)).run();
 async function me(req,env){const m=(req.headers.get('Cookie')||'').match(/__Host-s=([0-9a-f]{64})/);if(!m)return null;return env.DB.prepare('SELECT u.id,u.name,u.role,s.h FROM sessions s JOIN users u ON u.id=s.uid WHERE s.h=? AND s.exp>?').bind(await sha(m[1]),Date.now()).first()}
 async function open(env,u){const s=rnd(32);await env.DB.prepare('INSERT INTO sessions VALUES(?,?,?)').bind(await sha(s),u.id,Date.now()+WEEK).run();return J({ok:1,id:u.id,name:u.name,role:u.role},200,{'Set-Cookie':'__Host-s='+s+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=604800'})}
-async function limited(env,ip){const now=Date.now();await env.DB.prepare('DELETE FROM tries WHERE t<?').bind(now-9e5).run();const r=await env.DB.prepare('SELECT COUNT(*) n FROM tries WHERE k=?').bind(ip).first();return r.n>=8}
+async function limited(env,ip,max=8){const now=Date.now();await env.DB.prepare('DELETE FROM tries WHERE t<?').bind(now-9e5).run();const r=await env.DB.prepare('SELECT COUNT(*) n FROM tries WHERE k=?').bind(ip).first();return r.n>=max}
 async function api(req,env,url){
   const p=url.pathname.slice(4), post=req.method!=='GET';
   if(post&&req.headers.get('Origin')!==url.origin)return J({message:'origin'},403);
@@ -34,7 +34,20 @@ async function api(req,env,url){
     await env.DB.prepare('INSERT OR REPLACE INTO users VALUES(?,?,?,?,?,?)').bind(i.uid,i.name,i.role,salt,await sha(salt+b.pass),Date.now()).run();
     await log(env,i.uid,'password set');return open(env,{id:i.uid,name:i.name,role:i.role})}
   if(p==='/invite'&&post){const b=await req.json().catch(()=>({}));if(await limited(env,ip))return J({message:'limit'},429);const i=await env.DB.prepare('SELECT uid,name FROM invites WHERE code=? AND used=0 AND exp>?').bind(await sha(String(b.code||'')),Date.now()).first();if(!i){await env.DB.prepare('INSERT INTO tries VALUES(?,?)').bind(ip,Date.now()).run();return J({message:'رابط الدعوة غير صالح أو مستخدم سابقاً.'},401)}return J(i)}
+  if(p==='/track'){const cors={'Access-Control-Allow-Origin':'*'};if(await limited(env,'t'+ip,40))return J({message:'limit'},429,cors);
+    const c=(url.searchParams.get('code')||'').toUpperCase();await env.DB.prepare('INSERT INTO tries VALUES(?,?)').bind('t'+ip,Date.now()).run();
+    const r=/^[A-Z0-9]{8}$/.test(c)?await env.DB.prepare('SELECT data FROM orders WHERE code=?').bind(c).first():null;if(!r)return J({message:'not found'},404,cors);const o=JSON.parse(r.data);
+    return J({code:o.code,t:{ar:o.title||'',en:'',ku:''},s:o.stage,skip:o.skip||[],d:o.dates||{},n:{ar:o.note||'',en:'',ku:''},u:o.updated||''},200,cors)}
   const u=await me(req,env); if(!u)return J({message:'login'},401);
+  if(p==='/orders'){
+    if(!post){const r=await env.DB.prepare('SELECT data,rev FROM orders ORDER BY t DESC LIMIT 500').all();return J(r.results.map(x=>({...JSON.parse(x.data),rev:x.rev})))}
+    const b=await req.json().catch(()=>null);const c=b&&String(b.code||'').toUpperCase().replace(/^AS-/,'').replace('-','');
+    if(!b||!/^[A-Z0-9]{8}$/.test(c)||!String(b.title||'').trim()||JSON.stringify(b).length>6000)return J({message:'بيانات الطلب غير مكتملة.'},400);
+    if(req.method==='DELETE'){await env.DB.prepare('DELETE FROM orders WHERE code=?').bind(c).run();await log(env,u.id,'order del '+b.title);return J({ok:1})}
+    const rev=Number(b.rev)||0;delete b.rev;b.by=u.name;const d=JSON.stringify(b);
+    const r=rev?await env.DB.prepare('UPDATE orders SET data=?,rev=rev+1 WHERE code=? AND rev=?').bind(d,c,rev).run():await env.DB.prepare('INSERT OR IGNORE INTO orders VALUES(?,?,1,?)').bind(c,d,Date.now()).run();
+    if(!r.meta.changes)return J({message:'عُدّل هذا الطلب من جهاز آخر. حُدّثت القائمة، أعد التعديل.'},409);
+    await log(env,u.id,(rev?'order edit ':'order new ')+b.title);return J({ok:1,rev:rev+1})}
   if(p==='/me'){const t=await env.DB.prepare('SELECT 1 x FROM settings WHERE k=?').bind('gh').first();return J({id:u.id,name:u.name,role:u.role,token:!!t})}
   if(p==='/logout'&&post){await env.DB.prepare('DELETE FROM sessions WHERE h=?').bind(u.h).run();return J({ok:1},200,{'Set-Cookie':'__Host-s=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'})}
   if(p==='/log'){const r=await env.DB.prepare('SELECT l.t,l.act,COALESCE(u.name,l.uid) name FROM log l LEFT JOIN users u ON u.id=l.uid ORDER BY l.t DESC LIMIT 40').all();return J(r.results)}

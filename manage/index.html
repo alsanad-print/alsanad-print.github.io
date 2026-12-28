@@ -69,7 +69,7 @@ input{font:600 17px var(--en);height:50px;border-radius:12px;border:1px solid va
   <div class="nums" id="nums"></div>
   <div class="go">
     <a class="main" href="../works-admin.html"><b>الأعمال والعملاء</b><span>إضافة الصور وتعديل العناوين والمدن ونشرها على الموقع</span></a>
-    <a href="../admin.html"><b>الطلبات والتتبّع</b><span>مراحل كل طلب ورمز الزبون</span></a>
+    <a href="orders.html"><b>متابعة الطلبات</b><span>مراحل العمل وتحديث الزبون وتذكير الصيانة</span></a>
     <a href="https://alsanadprint.goatcounter.com" target="_blank" rel="noopener"><b>زيارات الموقع</b><span>عدد الزوار ومصادرهم</span></a>
   </div>
   <div class="two">
@@ -104,11 +104,11 @@ $('#lf').addEventListener('submit', async e => {
   catch (x) { $('#le').textContent = x.message; } finally { $('#lb').disabled = false; }
 });
 $('#out').onclick = async () => { await api('/logout', {}).catch(() => {}); location.reload(); };
-const ACT = a => a === 'login' ? 'تسجيل دخول' : a === 'password set' ? 'تعيين كلمة المرور' : a === 'token updated' ? 'تحديث مفتاح النشر' : a.startsWith('invite') ? 'إنشاء رابط دعوة' : a.includes('gallery.json') ? 'نشر تعديل على الأعمال' : a.includes('orders') ? 'تحديث الطلبات' : a.startsWith('PUT') ? 'رفع ملف ' + a.split('/').pop() : a.startsWith('DELETE') ? 'حذف ملف ' + a.split('/').pop() : a;
+const ACT = a => a.startsWith('order new ') ? 'طلب جديد: ' + a.slice(10) : a.startsWith('order edit ') ? 'تعديل طلب: ' + a.slice(11) : a.startsWith('order del ') ? 'حذف طلب: ' + a.slice(10) : a === 'login' ? 'تسجيل دخول' : a === 'password set' ? 'تعيين كلمة المرور' : a === 'token updated' ? 'تحديث مفتاح النشر' : a.startsWith('invite') ? 'إنشاء رابط دعوة' : a.includes('gallery.json') ? 'نشر تعديل على الأعمال' : a.includes('orders') ? 'تحديث الطلبات' : a.startsWith('PUT') ? 'رفع ملف ' + a.split('/').pop() : a.startsWith('DELETE') ? 'حذف ملف ' + a.split('/').pop() : a;
 async function home() {
   const m = await api('/me'); show('vHome'); $('#end').hidden = false; $('#who').textContent = m.name;
   const own = m.role === 'owner'; $('#set').hidden = !own;
-  $('#needTk').hidden = m.token; $('#needTk').textContent = own ? 'خطوة واحدة متبقية: أضف مفتاح GitHub في «ربط النشر» أسفل الصفحة حتى يعمل النشر.' : 'النشر غير مفعّل بعد. يفعّله أحمد من حسابه.';
+  $('#needTk').hidden = m.token; $('#needTk').textContent = own ? 'لنشر الأعمال من اللوحة أضف مفتاح GitHub في «ربط النشر» أسفل الصفحة. متابعة الطلبات تعمل من دونه.' : 'النشر غير مفعّل بعد. يفعّله أحمد من حسابه.';
   $('#tkState').textContent = m.token ? 'المفتاح محفوظ ومشفّر على الخادم. أدخل مفتاحاً جديداً لاستبداله.' : 'يُحفظ المفتاح مشفّراً على الخادم، ولا يظهر في المتصفح.';
   try {
     const g = await (await fetch('/works/gallery.json', { cache: 'no-store' })).json(), n = (v, t, w) => `<div class="${w && v ? 'w' : ''}"><b>${v}</b>${t}</div>`;

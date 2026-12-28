@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معاينة اللوحة قبل الطلب | السند للدعاية والإعلان</title>
+<meta name="description" content="اكتب اسم محلك وشاهد اللوحة قبل تصنيعها: حروف بارزة، بوكس ضوئي أو واجهة فلكس، على مشهد جاهز أو على صورة محلك.">
+<meta name="theme-color" content="#0B1B1F">
+<meta property="og:title" content="معاينة اللوحة قبل الطلب | السند">
+<meta property="og:description" content="اكتب اسم محلك وشاهد لوحتك نهاراً وليلاً قبل تصنيعها.">
+<meta property="og:image" content="https://alsanad-print.github.io/assets/preview/og.jpg">
+<link rel="canonical" href="https://alsanad-print.github.io/preview/">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="preview.css">
+<script data-goatcounter="https://alsanadprint.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><a class="logo" href="../"><img src="../assets/logo-secondary-white.png" alt="السند للدعاية والإعلان"></a><div class="langs" id="langs"></div></header>
+<main>
+  <section class="view">
+    <div class="stage" id="stage"><canvas id="cv" width="1600" height="1000"></canvas><div id="handles" hidden></div></div>
+    <div class="bar">
+      <div class="seg" id="time"></div>
+      <div class="bg-btns"><button id="useScene"></button><button id="takePhoto"></button></div>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+    <p class="hint" id="hint"></p>
+  </section>
+  <section class="ctl">
+    <h1 data-t="h"></h1>
+    <label class="f"><span data-t="name"></span><input id="name" maxlength="28" autocomplete="off"></label>
+    <fieldset><legend data-t="type"></legend><div class="types" id="types"></div></fieldset>
+    <fieldset><legend data-t="font"></legend><div class="fonts" id="fonts"></div></fieldset>
+    <fieldset><legend id="cLeg"></legend><div class="sw" id="fg"></div></fieldset>
+    <fieldset id="bgF"><legend data-t="back"></legend><div class="sw" id="bg"></div></fieldset>
+    <label class="f"><span data-t="line2"></span><input id="line2" maxlength="40" autocomplete="off"></label>
+    <div class="act"><button class="go" id="wa" data-t="send"></button><button id="save" data-t="save"></button></div>
+    <p class="note" data-t="note"></p>
+  </section>
+</main>
+<script type="module" src="preview.js"></script>
+</body>
+</html>

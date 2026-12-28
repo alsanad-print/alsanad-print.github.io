@@ -43,8 +43,11 @@ export async function unseal(key, { iv, ct }) {
 }
 
 /* ---------- public lookup ---------- */
+// new orders live in the management panel; older ones stay in data/orders.json
+const PANEL_API = 'https://alsanad-print.pages.dev/api/track?code=';
 export async function lookupOrder(code, url = 'data/orders.json') {
   if (normCode(code).length !== 8) return null;
+  try { const p = await fetch(PANEL_API + normCode(code), { cache: 'no-store' }); if (p.ok) return await p.json(); } catch (e) {}
   const r = await fetch(url, { cache: 'no-store' });
   if (!r.ok) return null;
   const db = await r.json();

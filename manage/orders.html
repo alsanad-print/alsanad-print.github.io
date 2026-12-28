@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1B1F">
+<title>متابعة الطلبات | السند</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+:root{--bg:#0B1B1F;--bg2:#10272B;--card:#18383C;--line:rgba(255,255,255,.14);--t:#1B7F6C;--glow:#3CC4A4;--gold:#FAC94F;--mut:#A9BCBE;--ar:'Baloo Bhaijaan 2','Noto Kufi Arabic',sans-serif;--en:Montserrat,sans-serif}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:#fff;font:500 16px/1.6 var(--ar);min-height:100svh}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.b{font-weight:700;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff}
+button:hover,.b:hover{border-color:var(--glow)}.g{background:var(--gold);border-color:var(--gold);color:#1c1603}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+header{display:flex;align-items:center;gap:14px;padding:14px clamp(14px,2.4vw,32px);flex-wrap:wrap}
+header img{height:32px;display:block}h1{font-size:24px;font-weight:800;margin-inline-end:auto}
+#q{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);padding:0 14px;width:220px}
+.due{margin:0 clamp(14px,2.4vw,32px) 12px;border:1px solid var(--gold);border-radius:14px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.due b{color:var(--gold)}.due button{min-height:36px;padding:0 12px;font-size:15px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(210px,1fr));gap:12px;padding:0 clamp(14px,2.4vw,32px) 32px;overflow-x:auto;align-items:start}
+.col{background:var(--bg2);border-radius:18px;padding:12px;min-height:58vh;transition:background .15s}.col.over{background:#17403F}
+.col h2{font-size:18px;font-weight:800;display:flex;justify-content:space-between;padding:2px 4px 10px}.col h2 i{font:800 16px/1.8 var(--en);color:var(--gold)}
+.k{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;cursor:grab}
+.k h3{font-size:17px;font-weight:700;line-height:1.4}.k p{color:var(--mut);font-size:15px}.k .late{color:#FFB29F;font-weight:700}
+.k .a{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.k .a button{flex:1}.k .a button{min-height:40px;padding:0 10px;font-size:15px}.k .a .next{flex:1 0 100%;background:var(--t);border-color:var(--t)}
+.empty{color:var(--mut);font-size:15px;padding:4px}
+.tabs{display:none}.tabs i{font:700 14px var(--en);opacity:.8}
+dialog{margin:auto;border:0;border-radius:20px;background:var(--bg2);color:#fff;width:min(560px,calc(100vw - 24px));max-height:92svh;padding:24px;overflow:auto}dialog::backdrop{background:rgba(3,10,12,.72)}
+dialog h2{font-size:23px;font-weight:800;margin-bottom:14px}.gr{display:grid;grid-template-columns:1fr 1fr;gap:14px}.w{grid-column:1/-1}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}label input,label select,label textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;font-weight:500;font-size:16px}
+.act{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.act .g{flex:1}.err{color:#FF9C8A;font-weight:700;min-height:26px;margin-top:8px}
+.msg{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:14px;margin:4px 0 0;font-size:16px;width:100%;min-height:200px;border:1px solid var(--line);resize:vertical}
+.st{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:max-content;max-width:90vw;background:#fff;color:#12282b;font-weight:700;border-radius:12px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .2s}.st.on{opacity:1}
+@media(max-width:900px){h1{font-size:21px;order:-1;width:100%}header img{display:none}#q{flex:1;width:auto;min-width:0}.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 14px 12px}.tabs button{white-space:nowrap;padding:0 14px}.tabs .on{background:var(--t);border-color:var(--t)}.board{grid-template-columns:1fr;padding-inline:14px}.col{display:none;min-height:0}.col.show{display:block}.k{cursor:default}.gr{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="./" aria-label="لوحة الإدارة"><img src="../assets/logo-secondary-white.png" alt="السند"></a><h1>متابعة الطلبات</h1><input id="q" type="search" placeholder="بحث بالاسم أو الرمز" aria-label="بحث"><a class="b" href="./">اللوحة</a><button class="g" id="add">طلب جديد</button></header>
+<div class="due" id="due" hidden></div><nav class="tabs" id="tabs"></nav><main class="board" id="board"></main>
+
+<dialog id="dE"><form method="dialog" id="fE"><h2 id="eH"></h2><div class="gr">
+  <label class="w">عنوان الطلب<input name="title" required maxlength="80" placeholder="واجهة حروف ضوئية، محل …"></label>
+  <label>اسم الزبون<input name="client" maxlength="60"></label><label>هاتف الزبون<input name="phone" inputmode="tel" dir="ltr" maxlength="20" placeholder="07XXXXXXXXX"></label>
+  <label>المرحلة<select name="stage" id="eS"></select></label><label>موعد التسليم<input name="due" type="date"></label>
+  <label class="w">ملاحظة يراها الزبون في صفحة التتبّع<input name="note" maxlength="160"></label>
+  <label class="w">ملاحظة داخلية<textarea name="inner" rows="2" maxlength="600"></textarea></label>
+  <label>تذكير الصيانة<select name="maint"><option value="">بدون تذكير</option><option value="3">بعد 3 أشهر من التسليم</option><option value="6">بعد 6 أشهر من التسليم</option><option value="12">بعد سنة من التسليم</option></select></label>
+  </div><p class="err" id="eE" role="alert"></p><div class="act"><button class="g" type="submit">حفظ</button><button type="button" data-x>إلغاء</button><button type="button" id="eD" style="color:#FF9C8A">حذف</button></div></form></dialog>
+<dialog id="dM"><h2>تحديث الزبون</h2><textarea class="msg" id="mT" aria-label="نص الرسالة"></textarea><p class="err" id="mE"></p><div class="act"><button class="g" id="mS">فتح واتساب</button><button id="mC">نسخ النص</button><button data-x>إغلاق</button></div></dialog>
+<div class="st" id="st" role="status"></div>
+<script type="module">
+import { newCode, prettyCode } from '../js/orders.js';
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ST = [['office', 'استلام وتصميم'], ['print', 'الطباعة'], ['workshop', 'المعمل'], ['delivery', 'التوصيل'], ['install', 'التركيب'], ['done', 'مكتمل']], idx = s => ST.findIndex(x => x[0] === s);
+const SAY = { office: 'استلمنا طلبكم وبدأ العمل على التصميم.', print: 'انتقل طلبكم إلى مرحلة الطباعة.', workshop: 'طلبكم الآن في المعمل قيد التصنيع.', delivery: 'طلبكم جاهز وفي طريقه إليكم.', install: 'بدأ فريقنا بتركيب عملكم.', done: 'اكتمل عملكم بحمد الله. شكراً لثقتكم بالسند.' };
+const day = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), fmt = d => new Date(d + 'T12:00').toLocaleDateString('ar-IQ-u-nu-latn', { day: 'numeric', month: 'long' });
+const plus = (d, m) => { const x = new Date(d + 'T12:00'); x.setMonth(x.getMonth() + +m); return day(x); };
+let O = [], tab = 'office', cur = null;
+async function api(p, o = {}) { const r = await fetch('/api' + p, { ...o, headers: { 'Content-Type': 'application/json' } }), j = await r.json().catch(() => ({})); if (r.status === 401) { location.href = './'; return new Promise(() => {}); } if (!r.ok) throw Object.assign(new Error(j.message || 'تعذّر الاتصال.'), { status: r.status }); return j; }
+let h; const say = m => { $('#st').textContent = m; $('#st').classList.add('on'); clearTimeout(h); h = setTimeout(() => $('#st').classList.remove('on'), 2600); };
+async function load() { O = await api('/orders'); render(); }
+const visible = () => { const q = $('#q').value.trim().toLowerCase(), old = plus(day(), -2); return O.filter(o => q ? [o.title, o.client, o.phone, o.code].join(' ').toLowerCase().includes(q) : !(o.stage === 'done' && (o.dates?.done || '') < old)); };
+function render() {
+  const v = visible(), now = day();
+  $('#board').innerHTML = ST.map(([id, n], i) => { const k = v.filter(o => o.stage === id); return `<section class="col ${id === tab ? 'show' : ''}" data-s="${id}"><h2>${n}<i>${k.length}</i></h2>${k.map(o => `<article class="k" draggable="true" data-c="${esc(o.code)}"><h3>${esc(o.title)}</h3>${o.client ? `<p>${esc(o.client)}</p>` : ''}${o.due && id !== 'done' ? `<p class="${o.due < now ? 'late' : ''}">${o.due < now ? 'تأخر عن ' : 'التسليم '}${fmt(o.due)}</p>` : ''}${id === 'done' && o.next ? `<p>الصيانة ${fmt(o.next)}</p>` : ''}<div class="a">${i < 5 ? `<button class="next" data-n>إلى ${ST[i + 1][1]}</button>` : ''}<button data-m>رسالة</button><button data-e>تعديل</button></div></article>`).join('') || '<p class="empty">لا توجد طلبات.</p>'}</section>`; }).join('');
+  $('#tabs').innerHTML = ST.map(([id, n]) => `<button data-t="${id}" class="${id === tab ? 'on' : ''}">${n} <i>${v.filter(o => o.stage === id).length}</i></button>`).join('');
+  const lim = plus(now, 1), d = O.filter(o => o.stage === 'done' && o.next && o.next <= lim); $('#due').hidden = !d.length;
+  $('#due').innerHTML = '<b>صيانة خلال شهر</b>' + d.map(o => `<span data-c="${esc(o.code)}">${esc(o.title)}، ${fmt(o.next)} <button data-r>رسالة</button> <button data-k>تمت</button></span>`).join('');
+}
+async function save(o) { o.updated = day(); try { const r = await api('/orders', { method: 'PUT', body: JSON.stringify(o) }); const i = O.findIndex(x => x.code === o.code); o.rev = r.rev; if (i < 0) O.unshift(o); else O[i] = o; render(); return true; } catch (e) { if (e.status === 409) await load().catch(() => {}); say(e.message); return e.message; } }
+const at = (o, s) => { const n = { ...o, stage: s, dates: { ...(o.dates || {}) } }; ST.forEach(([id], i) => { if (i > idx(s)) delete n.dates[id]; else if (i === idx(s)) n.dates[id] = n.dates[id] || day(); }); n.next = s === 'done' && n.maint ? (o.stage === 'done' && o.next && o.maint === n.maint ? o.next : plus(n.dates.done, n.maint)) : ''; return n; };
+async function move(o, s) { if (!o || o.stage === s) return; if (await save(at(o, s)) === true) say('انتقل الطلب إلى ' + ST[idx(s)][1]); }
+function edit(o) { cur = o; const f = $('#fE'); f.reset(); $('#eH').textContent = o ? 'الطلب ' + o.code : 'طلب جديد'; $('#eS').innerHTML = ST.map(([i, n]) => `<option value="${i}">${n}</option>`).join(''); for (const k of ['title', 'client', 'phone', 'stage', 'due', 'note', 'inner', 'maint']) f[k].value = o?.[k] || (k === 'stage' ? 'office' : ''); $('#eE').textContent = ''; $('#eD').hidden = !o; $('#dE').showModal(); }
+$('#fE').addEventListener('submit', async e => { e.preventDefault(); const f = e.target, n = cur ? { ...cur } : { code: newCode() }; for (const k of ['title', 'client', 'phone', 'due', 'note', 'inner', 'maint']) n[k] = f[k].value.trim(); if (cur && cur.maint !== n.maint) n.next = ''; const r = await save(at(n, f.stage.value)); if (r === true) { $('#dE').close(); say('تم الحفظ. الرمز ' + n.code); } else $('#eE').textContent = r; });
+$('#eD').onclick = async () => { if (!confirm(`حذف الطلب «${cur.title}» نهائياً؟ لا يمكن التراجع.`)) return; try { await api('/orders', { method: 'DELETE', body: JSON.stringify(cur) }); O = O.filter(x => x.code !== cur.code); $('#dE').close(); render(); say('حُذف الطلب.'); } catch (e) { $('#eE').textContent = e.message; } };
+const wa = p => { let d = (p || '').replace(/\D/g, '').replace(/^00/, ''); if (/^07\d{9}$/.test(d)) d = '964' + d.slice(1); else if (/^7\d{9}$/.test(d)) d = '964' + d; return /^\d{11,15}$/.test(d) ? d : ''; };
+function msg(o, maint) { cur = o; const hi = o.client ? `السيد/ة ${o.client}` : 'السلام عليكم'; $('#mT').value = maint ? `${hi}،\nحان موعد الفحص الدوري لعملكم «${o.title}».\nنرجو تحديد الوقت المناسب لزيارة فريقنا.\n\nالسند للدعاية والإعلان` : `${hi}،\nبخصوص «${o.title}»: ${SAY[o.stage]}${o.note ? '\n' + o.note : ''}${o.stage !== 'done' ? `\n\nلمتابعة الطلب:\nhttps://alsanad-print.github.io/tour.html#track-${o.code}` : ''}\n\nالسند للدعاية والإعلان`; $('#mE').textContent = wa(o.phone) ? '' : 'لا يوجد رقم هاتف صحيح لهذا الطلب. انسخ النص أو أضف الرقم من «تعديل».'; $('#mS').disabled = !wa(o.phone); $('#dM').showModal(); }
+$('#mS').onclick = () => { open(`https://wa.me/${wa(cur.phone)}?text=${encodeURIComponent($('#mT').value)}`, '_blank', 'noopener'); $('#dM').close(); };
+$('#mC').onclick = async () => { try { await navigator.clipboard.writeText($('#mT').value); say('نُسخ النص.'); } catch (e) { $('#mT').select(); } };
+$('#add').onclick = () => edit(null); $('#q').oninput = render;
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('x' in b.dataset) return b.closest('dialog').close(); if (b.dataset.t) { tab = b.dataset.t; return render(); } const o = O.find(x => x.code === b.closest('[data-c]')?.dataset.c); if (!o) return; const d = b.dataset; if ('n' in d) move(o, ST[idx(o.stage) + 1][0]); if ('m' in d) msg(o); if ('e' in d) edit(o); if ('r' in d) msg(o, true); if ('k' in d) save({ ...o, next: plus(day(), o.maint || 6) }).then(r => r === true && say('سُجّلت الصيانة وحُدّد الموعد القادم.')); });
+let drag; const B = $('#board'); B.addEventListener('dragstart', e => { drag = e.target.closest('.k')?.dataset.c; e.dataTransfer.setData('text/plain', drag || ''); }); B.addEventListener('dragover', e => { const c = e.target.closest('.col'); if (c && drag) { e.preventDefault(); B.querySelectorAll('.over').forEach(x => x !== c && x.classList.remove('over')); c.classList.add('over'); } }); B.addEventListener('drop', e => { const c = e.target.closest('.col'); e.preventDefault(); B.querySelectorAll('.over').forEach(x => x.classList.remove('over')); if (c && drag) move(O.find(o => o.code === drag), c.dataset.s); drag = null; }); B.addEventListener('dragend', () => { B.querySelectorAll('.over').forEach(x => x.classList.remove('over')); drag = null; });
+if (!location.hostname.endsWith('.pages.dev')) location.replace('https://alsanad-print.pages.dev/manage/orders.html');
+else { load().catch(e => { $('#board').innerHTML = `<p class="empty">${esc(e.message)} أعد تحميل الصفحة.</p>`; }); setInterval(() => { if (!document.hidden && !document.querySelector('dialog[open]') && !drag) load().catch(() => {}); }, 45000); }
+</script>
+</body>
+</html>
