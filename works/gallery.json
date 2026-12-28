@@ -1443,7 +1443,7 @@
         "lit-letters"
       ],
       "cat": "lit-letters",
-      "year": "2026",
+      "year": "2021",
       "img": "works/amc/amc-storefront-01.jpg",
       "title_ar": "حروف ضوئية بارزة — المجمع الطبي الأمريكي",
       "title_en": "Illuminated raised letters — American Medical Complex",
@@ -1463,7 +1463,7 @@
         "lit-letters"
       ],
       "cat": "lit-letters",
-      "year": "2026",
+      "year": "2021",
       "img": "works/ali-moda/ali-moda-storefront-01.jpg",
       "title_ar": "حروف ضوئية بارزة — علي مودا",
       "title_en": "Illuminated raised letters — Ali Moda",
@@ -1484,7 +1484,7 @@
         "signg"
       ],
       "cat": "flex",
-      "year": "2026",
+      "year": "2021",
       "img": "works/almalika/almalika-storefront-01.jpg",
       "title_ar": "واجهة فلكس — الملكة للأقمشة والستائر",
       "title_en": "Flex storefront — Al-Malika Fabrics & Curtains",
@@ -1504,7 +1504,7 @@
         "lit-letters"
       ],
       "cat": "lit-letters",
-      "year": "2026",
+      "year": "2021",
       "img": "works/baghi-bokan/baghi-bokan-storefront-01.jpg",
       "title_ar": "حروف ضوئية بارزة — صيدلية باغي بوكان",
       "title_en": "Illuminated raised letters — Baghi Bokan Pharmacy",
@@ -1524,7 +1524,7 @@
         "lit-letters"
       ],
       "cat": "lit-letters",
-      "year": "2026",
+      "year": "2021",
       "img": "works/sorav/sorav-storefront-01.jpg",
       "title_ar": "حروف ضوئية بارزة — صيدلية سوراف",
       "title_en": "Illuminated raised letters — Sorav Pharmacy",
@@ -1544,7 +1544,7 @@
         "lit-letters"
       ],
       "cat": "lit-letters",
-      "year": "2026",
+      "year": "2021",
       "img": "works/aqarat/aqarat-letters-01.jpg",
       "title_ar": "حروف ضوئية بارزة — عقارات",
       "title_en": "Illuminated raised letters — Aqarat",
@@ -1564,7 +1564,7 @@
         "billboards"
       ],
       "cat": "billboards",
-      "year": "2026",
+      "year": "2021",
       "img": "works/media2/media2-billboard-01.jpg",
       "title_ar": "بلبورد خارجي — مطعم سلطنة ميديا 2",
       "title_en": "Outdoor billboard — Saltanati Media 2 Restaurant",
@@ -1584,7 +1584,7 @@
         "mesh-sticker"
       ],
       "cat": "mesh-sticker",
-      "year": "2026",
+      "year": "2021",
       "img": "works/gallay-rihan/gallay-rihan-mesh-01.jpg",
       "title_ar": "ميش واجهة زجاجية — عيادة ومختبر گەڵای ڕیحان",
       "title_en": "Window mesh — Gallay Rihan Clinic & Laboratory",
@@ -1604,7 +1604,7 @@
         "raised-signs"
       ],
       "cat": "raised-signs",
-      "year": "2026",
+      "year": "2021",
       "img": "works/ranya-cars/ranya-cars-storefront-01.jpg",
       "title_ar": "حروف بارزة — معرض رانية للسيارات",
       "title_en": "Raised letters — Ranya Cars",
@@ -1624,7 +1624,7 @@
         "lit-letters"
       ],
       "cat": "lit-letters",
-      "year": "2026",
+      "year": "2021",
       "img": "works/karash/karash-storefront-01.jpg",
       "images": [
         "works/karash/karash-storefront-02.jpg"
@@ -1647,7 +1647,7 @@
         "lit-letters"
       ],
       "cat": "lit-letters",
-      "year": "2026",
+      "year": "2021",
       "img": "works/crown/crown-storefront-01.jpg",
       "title_ar": "حروف ضوئية بارزة — كراون لتصوير المواليد",
       "title_en": "Illuminated raised letters — Crown Newborn Photography",
@@ -1667,7 +1667,7 @@
         "lightbox"
       ],
       "cat": "lightbox",
-      "year": "2026",
+      "year": "2021",
       "img": "works/ali-style/ali-style-lightbox-01.jpg",
       "title_ar": "بوكس ضوئي — حلاقة علي ستايل 2",
       "title_en": "Light box — Ali Style 2 Barbershop",
@@ -1687,7 +1687,7 @@
         "lit-letters"
       ],
       "cat": "lit-letters",
-      "year": "2026",
+      "year": "2021",
       "img": "works/dlc/dlc-storefront-01.jpg",
       "title_ar": "حروف ضوئية بارزة — معرض DLC",
       "title_en": "Illuminated raised letters — DLC Showroom",
@@ -1707,7 +1707,7 @@
         "rollup"
       ],
       "cat": "rollup",
-      "year": "2026",
+      "year": "2021",
       "img": "works/canbebe/canbebe-stand-01.jpg",
       "title_ar": "ستاند عرض مضيء — كان بيبي",
       "title_en": "Illuminated display stand — Canbebe",
@@ -1717,7 +1717,10 @@
       "area_ku": "هەولێر",
       "desc_ar": "ستاند عرض أرضي بأرفف مضيئة وشعار مجسّم على شكل قلب، داخل المتجر.",
       "desc_en": "Floor display stand with lit shelves and a dimensional heart-shaped logo, inside the store.",
-      "desc_ku": "ستاندی نمایشی زەوی بە ڕەفەی ڕووناک و لۆگۆی بەرجەستەی شێوە دڵ، لە ناو فرۆشگا."
+      "desc_ku": "ستاندی نمایشی زەوی بە ڕەفەی ڕووناک و لۆگۆی بەرجەستەی شێوە دڵ، لە ناو فرۆشگا.",
+      "images": [
+        "works/canbebe/canbebe-stand-02.jpg"
+      ]
     },
     {
       "id": "evolac-corner",
@@ -1727,7 +1730,7 @@
         "rollup"
       ],
       "cat": "rollup",
-      "year": "2026",
+      "year": "2021",
       "img": "works/evolac/evolac-corner-01.jpg",
       "title_ar": "ركن عرض متكامل — إيفولاك",
       "title_en": "Branded display corner — Evolac",
@@ -1737,7 +1740,10 @@
       "area_ku": "هەولێر",
       "desc_ar": "ركن عرض متكامل بهوية إيفولاك، بترويسة علوية ومجسمات مضيئة وأرفف بإنارة خلفية.",
       "desc_en": "Complete Evolac-branded corner with a header, illuminated cut-outs and backlit shelving.",
-      "desc_ku": "گۆشەیەکی تەواو بە ناسنامەی ئیڤۆلاک، لەگەڵ هێدەر و پارچەی بەرجەستەی ڕووناک و ڕەفەی ڕووناک."
+      "desc_ku": "گۆشەیەکی تەواو بە ناسنامەی ئیڤۆلاک، لەگەڵ هێدەر و پارچەی بەرجەستەی ڕووناک و ڕەفەی ڕووناک.",
+      "images": [
+        "works/evolac/evolac-corner-02.jpg"
+      ]
     },
     {
       "id": "evolac-stand",
@@ -1747,7 +1753,7 @@
         "rollup"
       ],
       "cat": "rollup",
-      "year": "2026",
+      "year": "2021",
       "img": "works/evolac/evolac-stand-01.jpg",
       "title_ar": "ستاند عرض مضيء — إيفولاك",
       "title_en": "Illuminated display stand — Evolac",
@@ -1757,7 +1763,114 @@
       "area_ku": "هەولێر",
       "desc_ar": "ستاند عرض أرضي بستة أرفف مضيئة ومجسمات بارزة لعلبة المنتج وشخصية العلامة.",
       "desc_en": "Six-shelf illuminated floor stand with dimensional product-tin and mascot cut-outs.",
-      "desc_ku": "ستاندی نمایشی زەوی بە شەش ڕەفەی ڕووناک لەگەڵ پارچەی بەرجەستەی قوتووی بەرهەم و کارەکتەری براندەکە."
+      "desc_ku": "ستاندی نمایشی زەوی بە شەش ڕەفەی ڕووناک لەگەڵ پارچەی بەرجەستەی قوتووی بەرهەم و کارەکتەری براندەکە.",
+      "images": [
+        "works/evolac/evolac-stand-02.jpg"
+      ]
+    },
+    {
+      "id": "shahrazad-billboards",
+      "client": "shahrazad",
+      "kind": "build",
+      "cats": [
+        "billboards"
+      ],
+      "cat": "billboards",
+      "year": "2021",
+      "img": "works/shahrazad/shahrazad-billboards-01.jpg",
+      "images": [
+        "works/shahrazad/shahrazad-billboards-02.jpg",
+        "works/shahrazad/shahrazad-billboards-03.jpg"
+      ],
+      "title_ar": "لوحات طرقية — مجمع شهرزاد السياحي",
+      "title_en": "Roadside billboards — Shahrazad Tourist Complex",
+      "title_ku": "تابلۆی سەر ڕێگا — کۆمەڵگای گەشتیاری شەهرەزاد",
+      "area_ar": "الموصل",
+      "area_en": "Mosul",
+      "area_ku": "موسڵ",
+      "desc_ar": "سلسلة لوحات طرقية بهياكل معدنية على امتداد الشارع، مع لوحة موقع المشروع، للتعريف بمجمع شهرزاد السياحي.",
+      "desc_en": "A series of steel-framed roadside billboards along the street, plus the project site sign, introducing the Shahrazad tourist complex.",
+      "desc_ku": "زنجیرەیەک تابلۆی سەر ڕێگا بە چوارچێوەی ئاسن، لەگەڵ تابلۆی شوێنی پڕۆژەکە، بۆ ناساندنی کۆمەڵگای گەشتیاری شەهرەزاد."
+    },
+    {
+      "id": "zain-billboard",
+      "client": "zain",
+      "kind": "build",
+      "cats": [
+        "billboards"
+      ],
+      "cat": "billboards",
+      "year": "2021",
+      "img": "works/zain/zain-billboard-01.jpg",
+      "title_ar": "بلبورد على واجهة مبنى — زين العراق",
+      "title_en": "Building billboard — Zain Iraq",
+      "title_ku": "بیلبۆردی سەر بینا — زەین عێراق",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "بلبورد فلكس كبير على واجهة مبنى مطل على شارع رئيسي ضمن حملة 4G LTE.",
+      "desc_en": "Large flex billboard on a building facing a main road, part of the 4G LTE campaign.",
+      "desc_ku": "بیلبۆردی فلێکسی گەورە لەسەر بینایەک بەرامبەر شەقامی سەرەکی، بەشێک لە هەڵمەتی 4G LTE."
+    },
+    {
+      "id": "taqadum-billboard",
+      "client": "taqadum",
+      "kind": "build",
+      "cats": [
+        "billboards"
+      ],
+      "cat": "billboards",
+      "year": "2021",
+      "img": "works/taqadum/taqadum-billboard-01.jpg",
+      "title_ar": "بلبورد أعلى مبنى — تقدّم",
+      "title_en": "Rooftop billboard — Taqadum",
+      "title_ku": "بیلبۆردی سەربان — تەقەدوم",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "بلبورد فلكس عريض أعلى مبنى عند تقاطع رئيسي، واضح من اتجاهي الشارع.",
+      "desc_en": "Wide flex billboard on top of a building at a main junction, visible from both directions.",
+      "desc_ku": "بیلبۆردی فلێکسی پان لەسەر بینایەک لە چوارڕێیەکی سەرەکی."
+    },
+    {
+      "id": "pardinas-letters",
+      "client": "pardinas",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2021",
+      "img": "works/pardinas/pardinas-letters-01.jpg",
+      "title_ar": "حروف ضوئية بارزة — بارديناس بلس",
+      "title_en": "Illuminated raised letters — Pardinas Plus",
+      "title_ku": "پیتی ڕووناکی بەرجەستە — پاردیناس پڵەس",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "شعار وحروف ضوئية بارزة باللونين الأزرق والأحمر على مشبك معدني أعلى الواجهة.",
+      "desc_en": "Illuminated raised logo and letters in blue and red on a metal grille above the front.",
+      "desc_ku": "لۆگۆ و پیتی ڕووناکی بەرجەستە بە شین و سوور لەسەر تۆڕی کانزایی سەرەوەی ڕووکار."
+    },
+    {
+      "id": "global-eye-storefront",
+      "client": "global-eye",
+      "kind": "build",
+      "cats": [
+        "lit-letters"
+      ],
+      "cat": "lit-letters",
+      "year": "2021",
+      "img": "works/global-eye/global-eye-storefront-01.jpg",
+      "title_ar": "حروف ضوئية بارزة — المركز العالمي للعيون والشبكية",
+      "title_en": "Illuminated raised letters — Global Eye Center",
+      "title_ku": "پیتی ڕووناکی بەرجەستە — سەنتەری گلۆباڵ بۆ چاو",
+      "area_ar": "",
+      "area_en": "",
+      "area_ku": "",
+      "desc_ar": "حروف ضوئية بارزة بثلاث لغات مع شعار العين المضيء بالألوان، على امتداد واجهة المركز.",
+      "desc_en": "Illuminated raised letters in three languages with a full-colour lit eye emblem, spanning the center front.",
+      "desc_ku": "پیتی ڕووناکی بەرجەستە بە سێ زمان لەگەڵ لۆگۆی چاوی ڕووناکی ڕەنگاوڕەنگ، بە درێژایی ڕووی سەنتەرەکە."
     }
   ],
   "clients": [
@@ -2176,6 +2289,61 @@
       "sector_ar": "حليب أطفال",
       "sector_en": "Infant & growing-up milk",
       "sector_ku": "شیری منداڵان",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "shahrazad",
+      "name_ar": "شهرزاد للاستثمارات السياحية",
+      "name_en": "Shahrazad Tourism Investments",
+      "name_ku": "شەهرەزاد بۆ وەبەرهێنانی گەشتیاری",
+      "sector_ar": "استثمارات سياحية وعقارية",
+      "sector_en": "Tourism & real-estate investment",
+      "sector_ku": "وەبەرهێنانی گەشتیاری و خانووبەرە",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "zain",
+      "name_ar": "زين العراق",
+      "name_en": "Zain Iraq",
+      "name_ku": "زەین عێراق",
+      "sector_ar": "اتصالات",
+      "sector_en": "Telecommunications",
+      "sector_ku": "پەیوەندییەکان",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "taqadum",
+      "name_ar": "تقدّم",
+      "name_en": "Taqadum",
+      "name_ku": "تەقەدوم",
+      "sector_ar": "حملة إعلانية",
+      "sector_en": "Advertising campaign",
+      "sector_ku": "هەڵمەتی ڕیکلام",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "pardinas",
+      "name_ar": "بارديناس بلس",
+      "name_en": "Pardinas Plus",
+      "name_ku": "پاردیناس پڵەس",
+      "sector_ar": "",
+      "sector_en": "",
+      "sector_ku": "",
+      "logo": "",
+      "strip": false
+    },
+    {
+      "id": "global-eye",
+      "name_ar": "المركز العالمي للعيون والشبكية",
+      "name_en": "Global Eye Center",
+      "name_ku": "سەنتەری گلۆباڵ بۆ چاو",
+      "sector_ar": "مركز طب العيون",
+      "sector_en": "Eye care center",
+      "sector_ku": "سەنتەری چاو",
       "logo": "",
       "strip": false
     }
