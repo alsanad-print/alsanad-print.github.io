@@ -206,6 +206,7 @@ details.more>div{display:flex;flex-direction:column;gap:10px;margin-top:10px}
   </div>
   <div class="top-r">
     <a class="btn btn-sm btn-ghost" href="projects/" target="_blank">صفحة الأعمال ↗</a>
+    <a class="btn btn-sm btn-ghost" href="manage/">لوحة الإدارة</a>
     <a class="btn btn-sm btn-ghost" href="admin.html">إدارة الطلبات</a>
     <div class="status" id="status"><i></i><span>غير متصل</span></div>
   </div>
@@ -387,6 +388,8 @@ details.more>div{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 <div class="toast" id="toast"></div>
 <script type="module">
 const REPO = 'alsanad-print/alsanad-print.github.io', BRANCH = 'main', GAL = 'works/gallery.json';
+// inside the Cloudflare panel the server holds the GitHub key; this page only talks to our own API
+const PANEL = location.hostname.endsWith('.pages.dev'), GHB = PANEL ? '/api/gh' : `https://api.github.com/repos/${REPO}`;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const ICON = {
   up: '<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
@@ -401,7 +404,7 @@ const slug = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 const cName = c => c ? (c.name_ar || c.name || '') : '';
 const catsOf = w => w.cats?.length ? w.cats : (w.cat ? [w.cat] : []);
 
-const S = { token: ls.get('alsanad-gh') || '', gal: null, base: '', files: {}, del: new Set(), cat: 'all', client: 'all', tab: 'works' };
+const S = { token: PANEL ? 'panel' : ls.get('alsanad-gh') || '', gal: null, base: '', files: {}, del: new Set(), cat: 'all', client: 'all', tab: 'works' };
 
 function toast(msg, type = 'ok') { const t = $('#toast'); t.textContent = msg; t.className = 'toast show ' + type; clearTimeout(t._h); t._h = setTimeout(() => t.className = 'toast', 3800); }
 function setStatus(st, text) { const s = $('#status'); s.className = 'status ' + st; s.querySelector('span').textContent = text; }
@@ -410,7 +413,7 @@ const utf8B64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace
 
 /* ---------------- github ---------------- */
 async function gh(path, opts = {}) {
-  const r = await fetch(`https://api.github.com/repos/${REPO}${path}`, { ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${S.token}`, 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+  const r = await fetch(GHB + path, { ...opts, headers: { Accept: 'application/vnd.github+json', ...(PANEL ? {} : { Authorization: `Bearer ${S.token}`, 'X-GitHub-Api-Version': '2022-11-28' }), ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
   if (!r.ok) { let m = ''; try { m = (await r.json()).message; } catch (e) {} throw Object.assign(new Error(m || r.statusText), { status: r.status }); }
   return r.status === 204 ? null : r.json();
 }
@@ -428,6 +431,13 @@ function toCanvas(src, max, type = 'image/jpeg', q = .86, keepAlpha = false) {
   if (!keepAlpha) { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); }
   x.drawImage(src, 0, 0, w, h);
   const url = c.toDataURL(type, q); return { url, b64: url.split(',')[1], ext: type === 'image/png' ? 'png' : 'jpg' };
+}
+const thumbPath = p => p.replace(/^works\//, 'works/_t/').replace(/\.jpe?g$/i, '.webp');
+async function thumbOf(url) {
+  const im = new Image(); im.src = url; await im.decode();
+  const k = Math.min(1, 640 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+  c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  const u = c.toDataURL('image/webp', .8); return u.startsWith('data:image/webp') ? u.split(',')[1] : null;
 }
 const processImage = async f => toCanvas(await createImageBitmap(f), 2000);
 async function processLogo(f) {
@@ -459,10 +469,11 @@ async function connect() {
     g.works.forEach(w => { w.id ||= uid(); });
     g.clients.forEach(c => { c.id ||= slug(c.name_en || c.name) || uid(); if (c.name && !c.name_ar) { c.name_ar = c.name; delete c.name; } });
     S.base = JSON.stringify(g);
-    ls.set('alsanad-gh', S.token);
+    if (!PANEL) ls.set('alsanad-gh', S.token);
     setStatus('ok', 'متصل'); $('#conn').hidden = true; $('#app').hidden = false; render();
   } catch (e) {
-    setStatus('err', 'تعذّر الاتصال'); $('#conn').hidden = false;
+    if (PANEL && (e.status === 401 || e.status === 409)) { location.href = 'manage/'; return; }
+    setStatus('err', 'تعذّر الاتصال'); $('#conn').hidden = PANEL;
     toast(e.status === 401 ? 'المفتاح غير صحيح أو منتهي الصلاحية.' : e.status === 403 ? 'المفتاح لا يملك صلاحية الكتابة (Contents: Read and write).' : e.status === 404 ? 'المفتاح لا يملك صلاحية على مستودع الموقع.' : 'تعذّر الاتصال: ' + e.message, 'err');
   }
 }
@@ -713,7 +724,9 @@ $('#publish').addEventListener('click', async () => {
   const total = files.length + dels.length + 1; let done = 0;
   const tick = () => { done++; $('#pFill').style.width = (done / total * 100) + '%'; };
   try {
-    for (const [p, f] of files) { log('↑ ' + p); await putFile(p, f.b64, `أعمال: رفع ${p.split('/').pop()}`, await shaOf(p)); delete S.files[p]; tick(); }
+    for (const [p, f] of files) { log('↑ ' + p); await putFile(p, f.b64, `أعمال: رفع ${p.split('/').pop()}`, await shaOf(p));
+      if (/^works\/(?!clients\/).+\.jpe?g$/i.test(p)) { try { const t = await thumbOf(f.url); if (t) await putFile(thumbPath(p), t, `أعمال: نسخة خفيفة ${p.split('/').pop()}`, await shaOf(thumbPath(p))); } catch (e) {} }
+      delete S.files[p]; tick(); }
     for (const p of dels) { log('✕ ' + p); const sha = await shaOf(p); if (sha) await delFile(p, `أعمال: حذف ${p.split('/').pop()}`, sha); S.del.delete(p); tick(); }
     log('✓ ' + GAL);
     S.gal.updated = new Date().toISOString();

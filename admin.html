@@ -105,6 +105,7 @@ details ol{margin:8px 0 0;padding-inline-start:20px;font-size:13.5px;color:var(-
 import { newCode, normCode, prettyCode, randomSalt, passKey, seal, unseal, buildPublic } from './js/orders.js';
 
 const REPO = 'alsanad-print/alsanad-print.github.io', BRANCH = 'main';
+const PANEL = location.hostname.endsWith('.pages.dev'), GHB = PANEL ? '/api/gh' : `https://api.github.com/repos/${REPO}`;
 const ADMIN_PATH = 'data/orders-admin.enc', PUBLIC_PATH = 'data/orders.json';
 const SITE = 'https://alsanad-print.github.io/';
 const STAGES = [
@@ -123,9 +124,10 @@ const busy = (on, m = 'جارٍ النشر…') => { const b = $('#busy'); b.tex
 const enc64 = s => { const u = new TextEncoder().encode(s); let b = ''; for (let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(b); };
 const dec64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
 async function gh(path, opts = {}) {
-  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}${opts.method ? '' : `?ref=${BRANCH}&t=${Date.now()}`}`, {
-    ...opts, headers: { Authorization: `Bearer ${S.token}`, Accept: 'application/vnd.github+json', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) },
+  const r = await fetch(`${GHB}/contents/${path}${opts.method ? '' : `?ref=${BRANCH}&t=${Date.now()}`}`, {
+    ...opts, headers: { ...(PANEL ? {} : { Authorization: `Bearer ${S.token}` }), Accept: 'application/vnd.github+json', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) },
   });
+  if (PANEL && (r.status === 401 || r.status === 409 && !opts.method)) { location.href = 'manage/'; return new Promise(() => {}); }
   if (r.status === 404 && !opts.method) return null;
   if (!r.ok) { const e = new Error('gh ' + r.status); e.status = r.status; throw e; }
   return r.json();
@@ -137,7 +139,7 @@ async function putFile(path, text, sha, msg) {
 }
 
 /* ------------------------------------------------------------ state */
-const S = { token: ls.get('alsanad-gh') || '', pass: '', key: null, salt: null, pubSalt: null, orders: [], shaA: null, shaP: null, view: 'list', cur: null, filter: 'active', q: '' };
+const S = { token: PANEL ? 'panel' : ls.get('alsanad-gh') || '', pass: '', key: null, salt: null, pubSalt: null, orders: [], shaA: null, shaP: null, view: 'list', cur: null, filter: 'active', q: '' };
 
 async function load() {
   const [a, p] = await Promise.all([getFile(ADMIN_PATH), getFile(PUBLIC_PATH)]);
@@ -177,7 +179,7 @@ function viewLogin(first = false, err = '') {
     <h2>${first ? 'إعداد نظام التتبّع' : 'تسجيل الدخول'}</h2>
     <p class="lead">${first ? 'هذه أول مرة. اختر كلمة سر لحماية بيانات الطلبات، واحفظها جيداً: لا يمكن استرجاعها.' : 'أدخل كلمة سر الطلبات لعرضها وتحديثها.'}</p>
     <form id="lf">
-      ${S.token && !first ? '' : `<div class="f"><label for="tk">مفتاح GitHub</label><input class="in en" id="tk" autocomplete="off" spellcheck="false" placeholder="github_pat_…" value="${esc(S.token)}">
+      ${PANEL || S.token && !first ? '' : `<div class="f"><label for="tk">مفتاح GitHub</label><input class="in en" id="tk" autocomplete="off" spellcheck="false" placeholder="github_pat_…" value="${esc(S.token)}">
         <details><summary>كيف أحصل على المفتاح؟</summary><ol>
           <li>من حساب <b class="en">alsanad-print</b> على GitHub افتح: <a class="en" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Settings › Developer settings › Fine-grained tokens</a></li>
           <li>الاسم: «إدارة الطلبات»، ومدة الصلاحية: سنة.</li>
@@ -188,7 +190,7 @@ function viewLogin(first = false, err = '') {
       ${first ? `<div class="f"><label for="pw2">تأكيد كلمة السر</label><input class="in" id="pw2" type="password" autocomplete="new-password" required minlength="6"></div>` : ''}
       <button class="btn btn-gold" style="width:100%">${first ? 'إنشاء النظام' : 'دخول'}</button>
       <p class="err" id="err">${esc(err)}</p>
-      ${S.token && !first ? `<p class="hint"><a href="#" data-a="retoken">تغيير مفتاح GitHub</a></p>` : ''}
+      ${S.token && !first && !PANEL ? `<p class="hint"><a href="#" data-a="retoken">تغيير مفتاح GitHub</a></p>` : ''}
     </form></div>`;
   $('#lf').onsubmit = async e => {
     e.preventDefault();
@@ -198,14 +200,14 @@ function viewLogin(first = false, err = '') {
     if (first) {
       if (S.pass !== $('#pw2').value) { $('#err').textContent = 'كلمتا السر غير متطابقتين.'; return; }
       S.salt = randomSalt(); S.pubSalt = randomSalt(); S.key = await passKey(S.pass, S.salt); S.orders = [];
-      ls.set('alsanad-gh', S.token);
+      if (!PANEL) ls.set('alsanad-gh', S.token);
       if (await publish('إعداد نظام تتبّع الطلبات')) { ls.set('alsanad-admin', '1'); viewList(); }
       return;
     }
     busy(true, 'جارٍ التحميل…');
     try {
       const ok = await load();
-      ls.set('alsanad-gh', S.token);
+      if (!PANEL) ls.set('alsanad-gh', S.token);
       if (!ok) { busy(false); viewLogin(true); return; }
       ls.set('alsanad-admin', '1'); busy(false); viewList();
     } catch (x) {

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1B1F">
+<title>إدارة السند</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+:root{--bg:#0B1B1F;--bg2:#10272B;--card:#132E32;--line:rgba(255,255,255,.12);--t:#1B7F6C;--glow:#3CC4A4;--gold:#FAC94F;--mut:#A9BCBE;--ar:'Baloo Bhaijaan 2','Noto Kufi Arabic',sans-serif;--en:Montserrat,sans-serif}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:#fff;font:500 17px/1.7 var(--ar);min-height:100svh}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,100% - 32px);margin:auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
+header img{height:34px}
+header b{font-weight:700;color:var(--mut);border-inline-start:1px solid var(--line);padding-inline-start:16px}
+header .end{margin-inline-start:auto;display:flex;align-items:center;gap:12px}
+button,.b{font:700 16px var(--ar);height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:none;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.b:hover{border-color:var(--glow)}
+button.g{background:var(--gold);border-color:var(--gold);color:#1c1603}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.login{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100svh - 73px)}
+.login .pic{background:url(../assets/blend/night.webp) 42% 40%/cover}
+.login .box{display:grid;place-content:center;padding:32px 20px}
+form{display:grid;gap:14px;width:min(360px,86vw)}
+h1{font-size:32px;line-height:1.3;font-weight:800}h2{font-size:22px;font-weight:800}
+p{color:var(--mut)}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input{font:600 17px var(--en);height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:#fff;padding:0 14px;direction:ltr;width:100%}
+.err{color:#FF9C8A;font-weight:700;min-height:28px}.okm{color:var(--glow)}
+.nums{display:flex;flex-wrap:wrap;gap:14px 44px;padding:22px 0;margin:22px 0;border-block:1px solid var(--line)}
+.nums div{color:var(--mut);font-size:15px}.nums b{display:block;font:800 30px/1.2 var(--en);color:#fff}.nums .w b{color:var(--gold)}
+.go{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.go a{border-radius:18px;border:1px solid var(--line);background:var(--card);padding:24px;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .2s}
+.go a:hover{border-color:var(--glow)}
+.go a b{font-size:21px;line-height:1.4}.go a span{color:var(--mut);font-size:15px}
+.go a.main{grid-row:span 2;background:linear-gradient(180deg,rgba(11,27,31,.05),rgba(11,27,31,.94)),url(../assets/blend/dusk-m.webp) center/cover}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:40px 0 60px}
+.log{list-style:none;padding:0;font-size:15px}.log li{display:flex;gap:12px;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}.log time{color:var(--mut);white-space:nowrap;font-size:14px}
+.set form{width:100%;margin-top:10px}.set ol{padding-inline-start:20px;color:var(--mut);font-size:15px}
+.note{border:1px solid var(--gold);border-radius:14px;padding:14px 18px;margin-top:22px}
+.link{direction:ltr;word-break:break-all;font:600 14px var(--en);background:var(--bg2);padding:12px;border-radius:10px;margin-top:10px;user-select:all}
+@media(max-width:820px){.login,.two{grid-template-columns:1fr}.login .pic{height:30svh}.login .box{place-content:start center}.go{grid-template-columns:1fr 1fr}.go a.main{grid-column:1/-1;min-height:200px;grid-row:auto}.go a{padding:18px;min-height:112px}header b{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="../assets/logo-secondary-white.png" alt="السند"><b>لوحة الإدارة</b><div class="end" id="end" hidden><span id="who"></span><button id="out">خروج</button></div></div></header>
+
+<main id="vMove" class="wrap" style="padding:60px 0" hidden><h1>لوحة الإدارة انتقلت</h1><p>تُفتح اللوحة الآن من عنوانها المحمي.</p><p style="margin-top:16px"><a class="b" href="https://alsanad-print.pages.dev/manage/">فتح لوحة الإدارة</a></p></main>
+
+<main id="vLogin" class="login" hidden>
+  <div class="box"><form id="lf">
+    <h1 id="lh">تسجيل الدخول</h1><p id="lp">أدخل اسم المستخدم وكلمة المرور.</p>
+    <label id="lu">اسم المستخدم<input id="uid" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>كلمة المرور<input id="pw" type="password" autocomplete="current-password" minlength="10" required></label>
+    <label id="l2" hidden>تأكيد كلمة المرور<input id="pw2" type="password" autocomplete="new-password"></label>
+    <button class="g" id="lb">دخول</button><div class="err" id="le" role="alert"></div>
+  </form></div><div class="pic"></div>
+</main>
+
+<main id="vHome" class="wrap" hidden>
+  <div class="note" id="needTk" hidden></div>
+  <div class="nums" id="nums"></div>
+  <div class="go">
+    <a class="main" href="../works-admin.html"><b>الأعمال والعملاء</b><span>إضافة الصور وتعديل العناوين والمدن ونشرها على الموقع</span></a>
+    <a href="../admin.html"><b>الطلبات والتتبّع</b><span>مراحل كل طلب ورمز الزبون</span></a>
+    <a href="https://alsanadprint.goatcounter.com" target="_blank" rel="noopener"><b>زيارات الموقع</b><span>عدد الزوار ومصادرهم</span></a>
+  </div>
+  <div class="two">
+    <section><h2>آخر التعديلات</h2><ul class="log" id="log"></ul></section>
+    <section class="set" id="set" hidden><h2>ربط النشر</h2>
+      <p id="tkState"></p>
+      <form id="tf"><label>مفتاح GitHub<input id="tk" type="password" autocomplete="off" placeholder="github_pat_…" required></label><button>حفظ المفتاح</button><div class="err" id="te" role="status"></div></form>
+      <ol><li>من حساب alsanad-print افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--glow)">صفحة إنشاء المفتاح</a>.</li><li>اختر مستودع الموقع فقط: Only select repositories.</li><li>الصلاحية: Contents على Read and write.</li></ol>
+      <h2 style="margin-top:30px">كلمات المرور</h2><p>أنشئ رابطاً جديداً لمن نسي كلمة مروره. الرابط يعمل مرة واحدة خلال أسبوع.</p>
+      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button data-inv="aziz">رابط لعزيز</button><button data-inv="ahmed">رابط لأحمد</button></div><div class="link" id="inv" hidden></div>
+    </section>
+  </div>
+</main>
+<script type="module">
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const show = id => ['vMove', 'vLogin', 'vHome'].forEach(v => $('#' + v).hidden = v !== id);
+async function api(p, body) {
+  const r = await fetch('/api' + p, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.message || 'تعذّر الاتصال.'), { status: r.status }); return j;
+}
+// the password itself never leaves the device: only a slow hash of it is sent
+async function derive(uid, pw) {
+  const e = new TextEncoder(), k = await crypto.subtle.importKey('raw', e.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return [...new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: e.encode('alsanad-print:' + uid), iterations: 600000 }, k, 256))].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+let invite = null, code = '';
+$('#lf').addEventListener('submit', async e => {
+  e.preventDefault(); $('#le').textContent = ''; const uid = invite ? invite.uid : $('#uid').value.trim().toLowerCase(), pw = $('#pw').value;
+  if (invite && pw !== $('#pw2').value) { $('#le').textContent = 'كلمتا المرور غير متطابقتين.'; return; }
+  $('#lb').disabled = true;
+  try { const pass = await derive(uid, pw); await api(invite ? '/accept' : '/login', invite ? { code, pass } : { id: uid, pass }); invite = null; $('#lf').reset(); await home(); }
+  catch (x) { $('#le').textContent = x.message; } finally { $('#lb').disabled = false; }
+});
+$('#out').onclick = async () => { await api('/logout', {}).catch(() => {}); location.reload(); };
+const ACT = a => a === 'login' ? 'تسجيل دخول' : a === 'password set' ? 'تعيين كلمة المرور' : a === 'token updated' ? 'تحديث مفتاح النشر' : a.startsWith('invite') ? 'إنشاء رابط دعوة' : a.includes('gallery.json') ? 'نشر تعديل على الأعمال' : a.includes('orders') ? 'تحديث الطلبات' : a.startsWith('PUT') ? 'رفع ملف ' + a.split('/').pop() : a.startsWith('DELETE') ? 'حذف ملف ' + a.split('/').pop() : a;
+async function home() {
+  const m = await api('/me'); show('vHome'); $('#end').hidden = false; $('#who').textContent = m.name;
+  const own = m.role === 'owner'; $('#set').hidden = !own;
+  $('#needTk').hidden = m.token; $('#needTk').textContent = own ? 'خطوة واحدة متبقية: أضف مفتاح GitHub في «ربط النشر» أسفل الصفحة حتى يعمل النشر.' : 'النشر غير مفعّل بعد. يفعّله أحمد من حسابه.';
+  $('#tkState').textContent = m.token ? 'المفتاح محفوظ ومشفّر على الخادم. أدخل مفتاحاً جديداً لاستبداله.' : 'يُحفظ المفتاح مشفّراً على الخادم، ولا يظهر في المتصفح.';
+  try {
+    const g = await (await fetch('/works/gallery.json', { cache: 'no-store' })).json(), n = (v, t, w) => `<div class="${w && v ? 'w' : ''}"><b>${v}</b>${t}</div>`;
+    $('#nums').innerHTML = n(g.works.length, 'عمل منشور') + n(g.clients.length, 'عميل') + n(g.works.filter(w => !w.area_ar).length, 'عمل بدون مدينة', 1) + n(g.clients.filter(c => !c.logo).length, 'عميل بدون شعار', 1);
+  } catch (e) {}
+  const l = await api('/log'); $('#log').innerHTML = l.slice(0, 12).map(x => `<li><span>${esc(x.name)}: ${esc(ACT(x.act))}</span><time>${new Date(x.t).toLocaleString('ar-IQ-u-nu-latn', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</time></li>`).join('');
+}
+$('#tf').addEventListener('submit', async e => { e.preventDefault(); const o = $('#te'); o.className = 'err'; o.textContent = ''; try { await api('/token', { token: $('#tk').value }); $('#tk').value = ''; await home(); o.className = 'err okm'; o.textContent = 'تم الحفظ. النشر يعمل الآن.'; } catch (x) { o.textContent = x.message; } });
+document.querySelectorAll('[data-inv]').forEach(b => b.onclick = async () => { const o = $('#inv'); o.hidden = false; try { o.textContent = location.origin + '/manage/#invite=' + (await api('/newinvite', { id: b.dataset.inv })).code; } catch (x) { o.textContent = x.message; } });
+(async () => {
+  if (!location.hostname.endsWith('.pages.dev')) { show('vMove'); return; }
+  const h = location.hash.match(/invite=([0-9a-f]+)/);
+  if (h) {
+    code = h[1]; history.replaceState(null, '', location.pathname);
+    try { invite = await api('/invite', { code }); $('#lh').textContent = 'أهلاً ' + invite.name; $('#lp').textContent = 'اختر كلمة مرور من 10 أحرف أو أكثر. اسم المستخدم الخاص بك: ' + invite.uid; $('#uid').value = invite.uid; $('#uid').readOnly = true; $('#l2').hidden = false; $('#pw2').required = true; $('#pw').autocomplete = 'new-password'; $('#lb').textContent = 'حفظ ودخول'; show('vLogin'); return; }
+    catch (x) { $('#le').textContent = x.message; show('vLogin'); return; }
+  }
+  try { await home(); } catch (x) { show('vLogin'); if (x.status !== 401) $('#le').textContent = x.message; }
+})();
+</script>
+</body>
+</html>

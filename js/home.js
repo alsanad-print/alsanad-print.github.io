@@ -22,6 +22,8 @@ const T = {
     works1: 'عمل', worksN: 'أعمال',
     workH: 'أعمالنا حسب كل خدمة', workP: 'مشاريع حقيقية نفّذناها لعملائنا — مرّر أو اضغط على أي عمل لعرضه.',
     allProjects: 'جميع المشاريع والعملاء', viewProject: 'عرض المشروع', askSimilar: 'اطلب عملاً مشابهاً',
+    dnH: 'لوحتك تعمل ليلاً ونهاراً', dnP: 'حرّك المؤشّر وشاهد كيف تتغيّر الواجهة من ضوء النهار إلى إضاءة الليل.', dnNote: 'مشهد تصوّري ثلاثي الأبعاد', dnAria: 'الوقت من النهار إلى الليل',
+    mapH: 'أعمالنا على خارطة العراق', mapP: 'اختر المدينة لعرض الأعمال التي نفّذناها فيها.',
     clientsH: 'شركاء النجاح',
     tourH: 'تجوّل داخل منظومة السند', tourP: 'جولة تفاعلية ثلاثية الأبعاد بين المكتب والطباعة والمعمل والتوصيل والتركيب، مع معرض الأعمال وتتبّع الطلبات.',
     tourBtn: 'ابدأ الجولة', trackBtn: 'تتبّع طلبك',
@@ -47,6 +49,8 @@ const T = {
     works1: 'work', worksN: 'works',
     workH: 'Our work, by service', workP: 'Real projects delivered for our clients — hover or tap any piece to view it.',
     allProjects: 'All projects & clients', viewProject: 'View project', askSimilar: 'Ask for something similar',
+    dnH: 'A sign that works day and night', dnP: 'Move the slider to see the storefront change from daylight to its night-time lighting.', dnNote: '3D visualisation', dnAria: 'Time of day',
+    mapH: 'Our work across Iraq', mapP: 'Choose a city to see the work we delivered there.',
     clientsH: 'Trusted by',
     tourH: 'Walk through the Al-Sanad system', tourP: 'An interactive 3D tour of our office, print floor, workshop, delivery and installation — plus the portfolio and order tracking.',
     tourBtn: 'Start the tour', trackBtn: 'Track your order',
@@ -72,6 +76,8 @@ const T = {
     works1: 'کار', worksN: 'کار',
     workH: 'کارەکانمان بەپێی خزمەتگوزاری', workP: 'پڕۆژەی ڕاستەقینە کە بۆ کڕیارەکانمان جێبەجێمان کردووە — کرتە لە هەر کارێک بکە بۆ بینینی.',
     allProjects: 'هەموو پڕۆژە و کڕیارەکان', viewProject: 'بینینی پڕۆژە', askSimilar: 'داوای کارێکی هاوشێوە بکە',
+    dnH: 'تابلۆکەت بە شەو و ڕۆژ کار دەکات', dnP: 'نیشاندەرەکە بجوڵێنە و ببینە چۆن ڕووکارەکە لە ڕووناکی ڕۆژەوە دەگۆڕێت بۆ ڕووناکی شەو.', dnNote: 'دیمەنی سێ ڕەهەندی', dnAria: 'کات',
+    mapH: 'کارەکانمان لەسەر نەخشەی عێراق', mapP: 'شارێک هەڵبژێرە بۆ بینینی ئەو کارانەی لەوێ جێبەجێمان کردوون.',
     clientsH: 'هاوبەشانی سەرکەوتن',
     tourH: 'گەشت لە ناو سیستەمی سەنەد', tourP: 'گەشتێکی سێ ڕەهەندی کارلێک لە نێوان نووسینگە و چاپ و کارگە و گەیاندن و دامەزراندن، لەگەڵ پێشانگای کارەکان و بەدواداچوونی داواکاری.',
     tourBtn: 'دەستپێکردنی گەشت', trackBtn: 'بەدواداچوونی داواکاری',
@@ -215,6 +221,40 @@ function renderCats() {
   $('#catSections').innerHTML = html;
 }
 
+/* day / night: three Blender renders of the same storefront, cross-faded by the slider */
+function setTime(v) {
+  const st = $('#dnStage'), x = v / 100;
+  st.style.setProperty('--dusk', Math.min(1, x / .5).toFixed(3));
+  st.style.setProperty('--night', Math.max(0, (x - .5) / .5).toFixed(3));
+}
+const dnR = $('#dnRange'); let dnTouched = false, dnRaf;
+dnR.addEventListener('input', () => { dnTouched = true; cancelAnimationFrame(dnRaf); setTime(+dnR.value); });
+new IntersectionObserver((es, o) => es.forEach(en => {   // first time it is seen, the sun sets once by itself
+  if (!en.isIntersecting) return; o.disconnect();
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const t0 = performance.now() + 900;
+  const step = now => { if (dnTouched) return; const p = Math.min(1, Math.max(0, (now - t0) / 4200)); const e = p * p * (3 - 2 * p); dnR.value = e * 100; setTime(e * 100); if (p < 1) dnRaf = requestAnimationFrame(step); };
+  dnRaf = requestAnimationFrame(step);
+}), { threshold: .45 }).observe($('#dnStage'));
+
+/* map: positions are the city points projected by the Blender camera */
+const PINS = { 'الموصل': [43.58, 18.31], 'أربيل': [50.01, 19.41], 'الأنبار': [45.12, 44.29], 'دهوك': [42.54, 13.96], 'بغداد': [53.39, 45.13], 'كركوك': [52.98, 25.48], 'السليمانية': [60.64, 24.52], 'البصرة': [82.74, 73.02] };
+const PIN_OF = { 'الرمادي': 'الأنبار' };
+let mapCity = null;
+// one work from each client first, so the short list shows variety
+const mixClients = ws => { const n = {}; return ws.map((w, i) => [n[w.client] = (n[w.client] || 0) + 1, i, w]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); };
+function renderMap() {
+  const by = {};
+  D.works.forEach(w => { const k = PIN_OF[w.area_ar] || w.area_ar; if (PINS[k]) (by[k] = by[k] || []).push(w); });
+  const keys = Object.keys(by).sort((a, b) => by[b].length - by[a].length);
+  $('#map').hidden = !keys.length; if (!keys.length) return;
+  if (!by[mapCity]) mapCity = keys[0];
+  const name = k => { const w = by[k].find(x => x.area_ar === k) || by[k][0]; return field(w, 'area', lang); };
+  $('#mapPins').innerHTML = keys.map(k => `<button class="pin ${k === mapCity ? 'on' : ''} ${PINS[k][0] < 47 ? 'l' : ''}" data-city="${esc(k)}" style="left:${PINS[k][0]}%;top:${PINS[k][1]}%"><i></i><span>${esc(name(k))} <b>${by[k].length}</b></span></button>`).join('');
+  $('#mapTabs').innerHTML = keys.map(k => `<button role="tab" aria-selected="${k === mapCity}" class="${k === mapCity ? 'on' : ''}" data-city="${esc(k)}">${esc(name(k))} <b>${by[k].length}</b></button>`).join('');
+  $('#mapList').innerHTML = mixClients(by[mapCity]).slice(0, 5).map(w => `<a href="projects/#p-${encodeURIComponent(w.id)}"><img src="${esc(thumb(w.img))}" data-full="${esc(w.img)}" alt="" loading="lazy" decoding="async"><span><b>${esc(field(w, 'title', lang))}</b><small>${esc(cName(clientOf(w)))}</small></span></a>`).join('');
+}
+
 function renderClients() {
   const list = D.clients.filter(c => c.logo);
   if (!list.length) { $('#clients').hidden = true; return; }
@@ -236,7 +276,7 @@ function renderContact() {
 }
 
 function renderAll() {
-  renderHero(); renderAbout(); renderServices(); renderCats(); renderClients(); renderContact();
+  renderHero(); renderAbout(); renderServices(); renderCats(); renderMap(); dnR.setAttribute('aria-label', t('dnAria')); renderClients(); renderContact();
   observe();
 }
 
@@ -262,6 +302,7 @@ addEventListener('keydown', e => {
 });
 document.addEventListener('click', e => {
   const c = e.target.closest('.card[data-i]'); if (c) openLB(+c.dataset.i);
+  const ct = e.target.closest('[data-city]'); if (ct) { mapCity = ct.dataset.city; renderMap(); }
   const l = e.target.closest('[data-l]'); if (l) { lang = l.dataset.l; try { localStorage.setItem('alsanad-lang', lang); } catch (er) {} applyLang(); }
   if (e.target.closest('#drawer a')) { $('#drawer').classList.remove('open'); document.body.classList.remove('locked'); }
   if (e.target.closest('a[href*="wa.me"]')) { try { window.goatcounter?.count?.({ path: 'whatsapp-click', title: 'whatsapp-click', event: true }); } catch (er) {} }
