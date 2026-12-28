@@ -24,7 +24,7 @@ const T = {
     allProjects: 'جميع المشاريع والعملاء', viewProject: 'عرض المشروع', askSimilar: 'اطلب عملاً مشابهاً',
     dnH: 'لوحتك تعمل ليلاً ونهاراً', dnP: 'حرّك المؤشّر وشاهد كيف تتغيّر الواجهة من ضوء النهار إلى إضاءة الليل.', dnNote: 'مشهد تصوّري ثلاثي الأبعاد', dnAria: 'الوقت من النهار إلى الليل',
     mapH: 'أعمالنا على خارطة العراق', mapP: 'اختر المدينة لعرض الأعمال التي نفّذناها فيها.',
-    navPv: 'معاينة لوحتك', pvBtn: 'شاهد اسم محلك على اللوحة', lyH: 'كيف يُصنع الحرف المضيء', ly: [['القاعدة', 'تُثبَّت على الواجهة وتحمل الحرف.'], ['الإضاءة', 'تتوزّع داخل الحرف بانتظام.'], ['الجسم', 'يعطي الحرف بروزه وعمقه.'], ['الوجه', 'ينشر الضوء على كامل الحرف.']],
+    navPv: 'معاينة لوحتك', pvBtn: 'شاهد اسم محلك على اللوحة', lyH: 'كيف يُصنع الحرف المضيء', ly: [['القاعدة', 'تُثبَّت على الواجهة وتحمل الحرف.'], ['الإضاءة', 'تتوزّع داخل الحرف بانتظام.'], ['اللفّ الجانبي', 'شريط أسود يحيط بالحرف ويعطيه بروزه.'], ['الوجه', 'ينشر الضوء على كامل الحرف.']],
     clientsH: 'شركاء النجاح',
     tourH: 'تجوّل داخل منظومة السند', tourP: 'جولة تفاعلية ثلاثية الأبعاد بين المكتب والطباعة والمعمل والتوصيل والتركيب، مع معرض الأعمال وتتبّع الطلبات.',
     tourBtn: 'ابدأ الجولة', trackBtn: 'تتبّع طلبك',
@@ -52,7 +52,7 @@ const T = {
     allProjects: 'All projects & clients', viewProject: 'View project', askSimilar: 'Ask for something similar',
     dnH: 'A sign that works day and night', dnP: 'Move the slider to see the storefront change from daylight to its night-time lighting.', dnNote: '3D visualisation', dnAria: 'Time of day',
     mapH: 'Our work across Iraq', mapP: 'Choose a city to see the work we delivered there.',
-    navPv: 'Preview your sign', pvBtn: 'See your shop name on a sign', lyH: 'How an illuminated letter is made', ly: [['Base', 'Fixed to the storefront, it carries the letter.'], ['Light', 'Spread evenly inside the letter.'], ['Body', 'Gives the letter its depth.'], ['Face', 'Diffuses the light across the whole letter.']],
+    navPv: 'Preview your sign', pvBtn: 'See your shop name on a sign', lyH: 'How an illuminated letter is made', ly: [['Base', 'Fixed to the storefront, it carries the letter.'], ['Light', 'Spread evenly inside the letter.'], ['Side wrap', 'A black strip around the letter that gives it depth.'], ['Face', 'Diffuses the light across the whole letter.']],
     clientsH: 'Trusted by',
     tourH: 'Walk through the Al-Sanad system', tourP: 'An interactive 3D tour of our office, print floor, workshop, delivery and installation — plus the portfolio and order tracking.',
     tourBtn: 'Start the tour', trackBtn: 'Track your order',
@@ -80,7 +80,7 @@ const T = {
     allProjects: 'هەموو پڕۆژە و کڕیارەکان', viewProject: 'بینینی پڕۆژە', askSimilar: 'داوای کارێکی هاوشێوە بکە',
     dnH: 'تابلۆکەت بە شەو و ڕۆژ کار دەکات', dnP: 'نیشاندەرەکە بجوڵێنە و ببینە چۆن ڕووکارەکە لە ڕووناکی ڕۆژەوە دەگۆڕێت بۆ ڕووناکی شەو.', dnNote: 'دیمەنی سێ ڕەهەندی', dnAria: 'کات',
     mapH: 'کارەکانمان لەسەر نەخشەی عێراق', mapP: 'شارێک هەڵبژێرە بۆ بینینی ئەو کارانەی لەوێ جێبەجێمان کردوون.',
-    navPv: 'بینینی تابلۆکەت', pvBtn: 'ناوی دوکانت لەسەر تابلۆ ببینە', lyH: 'پیتی ڕووناک چۆن دروست دەکرێت', ly: [['بنکە', 'لەسەر ڕووکارەکە دادەمەزرێت و پیتەکە هەڵدەگرێت.'], ['ڕووناکی', 'بە یەکسانی لەناو پیتەکەدا دابەش دەبێت.'], ['جەستە', 'قووڵایی بە پیتەکە دەدات.'], ['ڕوو', 'ڕووناکییەکە بەسەر هەموو پیتەکەدا بڵاو دەکاتەوە.']],
+    navPv: 'بینینی تابلۆکەت', pvBtn: 'ناوی دوکانت لەسەر تابلۆ ببینە', lyH: 'پیتی ڕووناک چۆن دروست دەکرێت', ly: [['بنکە', 'لەسەر ڕووکارەکە دادەمەزرێت و پیتەکە هەڵدەگرێت.'], ['ڕووناکی', 'بە یەکسانی لەناو پیتەکەدا دابەش دەبێت.'], ['پێچی لاکان', 'شریتێکی ڕەش بە دەوری پیتەکەدا کە قووڵایی پێدەدات.'], ['ڕوو', 'ڕووناکییەکە بەسەر هەموو پیتەکەدا بڵاو دەکاتەوە.']],
     clientsH: 'هاوبەشانی سەرکەوتن',
     tourH: 'گەشت لە ناو سیستەمی سەنەد', tourP: 'گەشتێکی سێ ڕەهەندی کارلێک لە نێوان نووسینگە و چاپ و کارگە و گەیاندن و دامەزراندن، لەگەڵ پێشانگای کارەکان و بەدواداچوونی داواکاری.',
     tourBtn: 'دەستپێکردنی گەشت', trackBtn: 'بەدواداچوونی داواکاری',
@@ -254,7 +254,7 @@ function lyScroll() {
   document.querySelectorAll('#lySteps li').forEach((l, i) => l.classList.toggle('on', on === 4 || i <= on));
 }
 function renderLetter() { $('#lySteps').innerHTML = t('ly').map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join(''); $('#lyCv').setAttribute('aria-label', t('lyH')); lyScroll(); }
-new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); for (let i = 0; i < 38; i++) { const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; LY.cur = -1; lyScroll(); }; im.src = `assets/letter/${String(i).padStart(2, '0')}.webp`; LY.im[i] = im; } }, { rootMargin: '900px' }).observe($('#letter'));
+new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); for (let i = 0; i < 38; i++) { const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; LY.cur = -1; lyScroll(); }; im.src = `assets/letter/${String(i).padStart(2, '0')}.webp?v=2`; LY.im[i] = im; } }, { rootMargin: '900px' }).observe($('#letter'));
 let lyT; addEventListener('scroll', () => { cancelAnimationFrame(lyT); lyT = requestAnimationFrame(lyScroll); }, { passive: true });
 
 /* map: positions are the city points projected by the Blender camera */
