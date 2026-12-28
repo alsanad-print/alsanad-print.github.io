@@ -426,7 +426,7 @@ function drawMedia() {
 function drawViewer() {
   const w = V.list[V.i], c = clientOf(w), k = kindOf(w);
   drawMedia();
-  const facts = [[t('category'), catNames(w)], [t('type'), t(k)], [t('loc'), field(w, 'area', lang)], [t('year'), w.year || '']].filter(f => f[1]);
+  const facts = [[t('category'), catNames(w)], [t('type'), t(k)], [t('loc'), field(w, 'area', lang)]].filter(f => f[1]);
   let btns = '';
   if (CONFIG.whatsapp) btns += `<a class="btn btn-gold" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t('msg') + field(w, 'title', lang) + '\n' + location.href)}" target="_blank" rel="noopener">${I.wa}${t('similar')}</a>`;
   btns += `<button class="btn" data-act="share">${I.link}${t('share')}</button>`;

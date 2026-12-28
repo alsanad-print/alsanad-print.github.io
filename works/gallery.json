@@ -3,9 +3,9 @@
   "categories": [
     {
       "id": "flex",
-      "ar": "واجهات فلكس",
-      "en": "Flex storefronts",
-      "ku": "ڕووکاری فلێکس"
+      "ar": "واجهات فلكس (ساينج)",
+      "en": "Flex signage",
+      "ku": "ڕووکاری فلێکس (ساین)"
     },
     {
       "id": "lit-letters",
@@ -78,12 +78,6 @@
       "ar": "هويات وتصاميم",
       "en": "Identity & design",
       "ku": "ناسنامە و دیزاین"
-    },
-    {
-      "id": "signg",
-      "ar": "ساينج",
-      "en": "Signage",
-      "ku": "ساین"
     },
     {
       "id": "featured-product",
@@ -758,8 +752,7 @@
       "kind": "build",
       "cats": [
         "featured-product",
-        "flex",
-        "signg"
+        "flex"
       ],
       "cat": "featured-product",
       "year": "2026",
@@ -780,8 +773,7 @@
       "kind": "build",
       "cats": [
         "featured-product",
-        "flex",
-        "signg"
+        "flex"
       ],
       "cat": "featured-product",
       "year": "2026",
@@ -835,8 +827,7 @@
       "kind": "build",
       "cats": [
         "featured-product",
-        "flex",
-        "signg"
+        "flex"
       ],
       "cat": "featured-product",
       "year": "2026",
@@ -854,8 +845,7 @@
       "kind": "build",
       "cats": [
         "featured-product",
-        "flex",
-        "signg"
+        "flex"
       ],
       "cat": "featured-product",
       "year": "2026",
@@ -873,8 +863,7 @@
       "kind": "build",
       "cats": [
         "featured-product",
-        "flex",
-        "signg"
+        "flex"
       ],
       "cat": "featured-product",
       "year": "2026",
@@ -1110,9 +1099,9 @@
       "client": "karwanchi",
       "kind": "build",
       "cats": [
-        "signg"
+        "flex"
       ],
-      "cat": "signg",
+      "cat": "flex",
       "year": "2026",
       "img": "works/karwanchi/karwanchi-interior-wall-01.jpg",
       "title_ar": "ساينج فلكس داخلي — كرونجي K9",
@@ -1130,8 +1119,7 @@
       "client": "karwanchi",
       "kind": "build",
       "cats": [
-        "flex",
-        "signg"
+        "flex"
       ],
       "cat": "flex",
       "year": "2026",
@@ -1148,8 +1136,7 @@
       "client": "karwanchi",
       "kind": "build",
       "cats": [
-        "flex",
-        "signg"
+        "flex"
       ],
       "cat": "flex",
       "year": "2026",
@@ -1308,7 +1295,6 @@
       "kind": "build",
       "cats": [
         "flex",
-        "signg",
         "featured-product"
       ],
       "cat": "flex",
@@ -1486,8 +1472,7 @@
       "client": "almalika",
       "kind": "build",
       "cats": [
-        "flex",
-        "signg"
+        "flex"
       ],
       "cat": "flex",
       "year": "2021",
