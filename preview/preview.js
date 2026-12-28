@@ -1,27 +1,27 @@
 import { CONFIG, LANGS } from '../js/data.js';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const T = {
-  ar: { h: 'شاهد لوحتك قبل تصنيعها', name: 'اسم المحل', def: 'اسم محلك', type: 'نوع اللوحة', font: 'الخط', light: 'لون الإضاءة', color: 'لون الكتابة', back: 'لون الخلفية', line2: 'سطر إضافي (اختياري)', send: 'إرسال عبر واتساب', save: 'حفظ الصورة', day: 'نهار', night: 'ليل', scene: 'مشهد جاهز', photo: 'صورة محلك', none: 'بدون خلفية',
+  ar: { h: 'شاهد لوحتك قبل تصنيعها', name: 'اسم المحل', def: 'اسم محلك', type: 'نوع اللوحة', light: 'لون الإضاءة', warm: 'شمسي', white: 'أبيض', color: 'لون الكتابة', back: 'لون الخلفية', line2: 'سطر إضافي (اختياري)', send: 'إرسال عبر واتساب', save: 'حفظ الصورة', day: 'نهار', night: 'ليل', scene: 'مشهد جاهز', photo: 'صورة محلك', none: 'بدون خلفية',
     types: { lit3d: ['حروف بارزة ضوئية', 'مضيئة'], box: ['بوكس ضوئي فلكس', 'مضيئة'], flat3d: ['حروف بارزة', 'بدون إضاءة'], flex: ['واجهة فلكس', 'بدون إضاءة'] },
-    note: 'معاينة تقريبية للشكل. تُعتمد القياسات والألوان النهائية بعد المعاينة. تبقى صورة محلك في هاتفك ولا تُرفع إلى أي خادم.',
+    note: 'معاينة تقريبية للشكل. يُصمَّم خط اسم محلك خصيصاً بالتواصل معك، وتُعتمد القياسات والألوان النهائية بعد المعاينة. تبقى صورة محلك في هاتفك ولا تُرفع إلى أي خادم.',
     hintS: 'اضغط «صورة محلك» لتركيب اللوحة على واجهتك.', hintP: 'اسحب النقاط البيضاء إلى زوايا مكان اللوحة، والنقطة الذهبية لتحريكها.', sent: 'حُفظت الصورة في جهازك. أرفقها في محادثة واتساب.', bad: 'تعذّر فتح الصورة. جرّب صورة أخرى.',
     msg: 'مرحباً، أودّ الاستفسار عن لوحة بالمواصفات الآتية:', approx: 'معاينة تقريبية', move: 'تحريك اللوحة', corner: 'زاوية', custom: 'لون آخر' },
-  en: { h: 'See your sign before it is made', name: 'Shop name', def: 'Your shop', type: 'Sign type', font: 'Font', light: 'Light colour', color: 'Lettering colour', back: 'Background colour', line2: 'Extra line (optional)', send: 'Send on WhatsApp', save: 'Save image', day: 'Day', night: 'Night', scene: 'Sample shop', photo: 'Your shop photo', none: 'No background',
+  en: { h: 'See your sign before it is made', name: 'Shop name', def: 'Your shop', type: 'Sign type', light: 'Light colour', warm: 'Warm', white: 'White', color: 'Lettering colour', back: 'Background colour', line2: 'Extra line (optional)', send: 'Send on WhatsApp', save: 'Save image', day: 'Day', night: 'Night', scene: 'Sample shop', photo: 'Your shop photo', none: 'No background',
     types: { lit3d: ['Raised letters', 'Illuminated'], box: ['Flex light box', 'Illuminated'], flat3d: ['Raised letters', 'Not illuminated'], flex: ['Flex fascia', 'Not illuminated'] },
-    note: 'An approximate preview. Final sizes and colours are confirmed after a site visit. Your photo stays on your phone and is not uploaded anywhere.',
+    note: 'An approximate preview. The lettering is designed for your shop together with you. Final sizes and colours are confirmed after a site visit. Your photo stays on your phone and is not uploaded anywhere.',
     hintS: 'Tap “Your shop photo” to place the sign on your own storefront.', hintP: 'Drag the white dots to the corners of the sign area, and the gold dot to move it.', sent: 'The image was saved to your device. Attach it in the WhatsApp chat.', bad: 'The photo could not be opened. Try another one.',
     msg: 'Hello, I would like to ask about a sign with these details:', approx: 'Approximate preview', move: 'Move sign', corner: 'Corner', custom: 'Another colour' },
-  ku: { h: 'تابلۆکەت ببینە پێش دروستکردنی', name: 'ناوی دوکان', def: 'ناوی دوکانت', type: 'جۆری تابلۆ', font: 'فۆنت', light: 'ڕەنگی ڕووناکی', color: 'ڕەنگی نووسین', back: 'ڕەنگی پاشبنەما', line2: 'دێڕێکی زیادە (ئارەزوومەندانە)', send: 'ناردن بە واتساپ', save: 'پاشەکەوتکردنی وێنە', day: 'ڕۆژ', night: 'شەو', scene: 'دیمەنی ئامادە', photo: 'وێنەی دوکانت', none: 'بێ پاشبنەما',
+  ku: { h: 'تابلۆکەت ببینە پێش دروستکردنی', name: 'ناوی دوکان', def: 'ناوی دوکانت', type: 'جۆری تابلۆ', light: 'ڕەنگی ڕووناکی', warm: 'گەرم', white: 'سپی', color: 'ڕەنگی نووسین', back: 'ڕەنگی پاشبنەما', line2: 'دێڕێکی زیادە (ئارەزوومەندانە)', send: 'ناردن بە واتساپ', save: 'پاشەکەوتکردنی وێنە', day: 'ڕۆژ', night: 'شەو', scene: 'دیمەنی ئامادە', photo: 'وێنەی دوکانت', none: 'بێ پاشبنەما',
     types: { lit3d: ['پیتی بەرجەستە', 'بە ڕووناکی'], box: ['بۆکسی فلێکس', 'بە ڕووناکی'], flat3d: ['پیتی بەرجەستە', 'بێ ڕووناکی'], flex: ['ڕووکاری فلێکس', 'بێ ڕووناکی'] },
-    note: 'بینینێکی نزیکەییە. پێوانە و ڕەنگی کۆتایی دوای سەردان پەسەند دەکرێن. وێنەکەت لە مۆبایلەکەت دەمێنێتەوە و بار ناکرێت.',
+    note: 'بینینێکی نزیکەییە. فۆنتی ناوی دوکانەکەت بە تایبەتی و بە هاوکاری خۆت دیزاین دەکرێت. پێوانە و ڕەنگی کۆتایی دوای سەردان پەسەند دەکرێن. وێنەکەت لە مۆبایلەکەت دەمێنێتەوە و بار ناکرێت.',
     hintS: 'کرتە لە «وێنەی دوکانت» بکە بۆ دانانی تابلۆکە لەسەر ڕووکارەکەت.', hintP: 'خاڵە سپییەکان ڕابکێشە بۆ گۆشەکانی شوێنی تابلۆکە، و خاڵە زێڕینەکە بۆ جوڵاندنی.', sent: 'وێنەکە پاشەکەوت کرا. لە واتساپ هاوپێچی بکە.', bad: 'وێنەکە نەکرایەوە. وێنەیەکی تر تاقی بکەوە.',
     msg: 'سڵاو، دەمەوێت پرسیار بکەم دەربارەی تابلۆیەک بەم تایبەتمەندییانە:', approx: 'بینینی نزیکەیی', move: 'جوڵاندنی تابلۆ', corner: 'گۆشە', custom: 'ڕەنگێکی تر' },
 };
-const FONTS = [['Baloo Bhaijaan 2', 800, 'عريض'], ['Noto Kufi Arabic', 700, 'كوفي'], ['Lalezar', 400, 'عنوان'], ['Reem Kufi', 700, 'هندسي'], ['Aref Ruqaa', 700, 'رقعة']];
-const LIGHT = ['#FFC46B', '#FFFFFF', '#3CC4A4', '#E5453B', '#4C8DFF', '#FAC94F'], INK = ['#FFFFFF', '#D9A441', '#C9CDD0', '#111416', '#D93A2F', '#14806B'], BACK = [null, '#0F4A46', '#14171A', '#B3261E', '#123E7C', '#F4F1E8', '#E2A72E'];
+const FONT = ['Baloo Bhaijaan 2', 800];
+const LIGHT = { warm: '#FFC46B', white: '#FFFFFF' }, INK = ['#FFFFFF', '#D9A441', '#C9CDD0', '#111416', '#D93A2F', '#14806B'], BACK = [null, '#0F4A46', '#14171A', '#B3261E', '#123E7C', '#F4F1E8', '#E2A72E'];
 const SCENE_Q = [[17.91, 26.31], [84.02, 30.55], [84.02, 48.82], [17.91, 46.76]];
 let lang = 'ar'; try { const l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('alsanad-lang'); if (T[l]) lang = l; } catch (e) {}
-const S = { name: '', line2: '', type: 'lit3d', font: 0, light: LIGHT[0], ink: INK[0], back: null, night: true, photo: null, q: null };
+const S = { name: '', line2: '', type: 'lit3d', light: LIGHT.warm, ink: INK[0], back: null, night: true, photo: null, q: null };
 const t = k => T[lang][k] ?? T.ar[k];
 const cv = $('#cv'), cx = cv.getContext('2d'); const IMG = {};
 const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -35,7 +35,7 @@ const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; 
 const M = 220;
 function sign(aspect) {
   const W = 1300, H = Math.max(120, Math.round(W / aspect)), base = mk(W + 2 * M, H + 2 * M), glow = mk(W + 2 * M, H + 2 * M), b = base.getContext('2d'), g = glow.getContext('2d');
-  const [fam, wt] = FONTS[S.font], text = S.name.trim() || t('def'), l2 = S.line2.trim(), raised = S.type.endsWith('3d'), lit = isLit(), on = lit && S.night;
+  const [fam, wt] = FONT, text = S.name.trim() || t('def'), l2 = S.line2.trim(), raised = S.type.endsWith('3d'), lit = isLit(), on = lit && S.night;
   const ff = `"${fam}","Noto Kufi Arabic","Montserrat",sans-serif`; let fs = H * (l2 ? .56 : .72);
   b.font = `${wt} ${fs}px ${ff}`; let m = b.measureText(text); const k = Math.min(1, W * .88 / m.width); fs *= k; const font = `${wt} ${fs}px ${ff}`; b.font = font; m = b.measureText(text);
   const up = m.actualBoundingBoxAscent, dn = m.actualBoundingBoxDescent, room = H * (l2 ? .66 : .84), fit = Math.min(1, room / (up + dn)); let fz = fs * fit; const F = `${wt} ${fz}px ${ff}`;
@@ -128,22 +128,21 @@ function ui() {
   $('#langs').innerHTML = LANGS.map(l => `<button data-l="${l.id}" class="${l.id === lang ? 'on' : ''}">${l.short}</button>`).join('');
   $('#name').placeholder = t('def'); const on = (a, b) => a === b ? 'class="on" aria-pressed="true"' : 'aria-pressed="false"';
   $('#types').innerHTML = Object.entries(t('types')).map(([k, [a, b]]) => `<button data-type="${k}" ${on(k, S.type)}>${a}<small>${b}</small></button>`).join('');
-  $('#fonts').innerHTML = FONTS.map(([f, w, n], i) => `<button data-font="${i}" ${on(i, S.font)} style="font-family:'${f}';font-weight:${w}" aria-label="${n}">السند</button>`).join('');
-  const lit3 = S.type === 'lit3d', key = lit3 ? 'light' : 'ink', set = lit3 ? LIGHT : INK; $('#cLeg').textContent = t(lit3 ? 'light' : 'color');
+  const lit3 = S.type === 'lit3d'; $('#cLeg').textContent = t(lit3 ? 'light' : 'color');
   const sw = (list, k, cur) => list.map(c => c ? `<button data-${k}="${c}" ${on(c, cur)} style="background:${c}" aria-label="${c}"></button>` : '').join('') + `<label title="${t('custom')}" class="${list.includes(cur) || !cur ? '' : 'on'}"><input type="color" data-pick="${k}" value="${cur || '#0f4a46'}" aria-label="${t('custom')}"></label>`;
-  $('#fg').innerHTML = sw(set, key, S[key]);
+  $('#fg').className = lit3 ? 'lights' : 'sw';
+  $('#fg').innerHTML = lit3 ? Object.entries(LIGHT).map(([k, c]) => `<button data-light="${c}" ${on(c, S.light)}><i style="background:${c};box-shadow:0 0 14px ${c}"></i>${t(k)}</button>`).join('') : sw(INK, 'ink', S.ink);
   $('#bg').innerHTML = (S.type.endsWith('3d') ? `<button data-back="" ${on(null, S.back)} style="width:auto;border-radius:22px;padding:0 14px;font-size:14px">${t('none')}</button>` : '') + sw(BACK, 'back', S.back || (S.type.endsWith('3d') ? null : '#0F4A46'));
   $('#time').innerHTML = [['day', false], ['night', true]].map(([k, v]) => `<button data-time="${v}" ${on(v, S.night)}>${t(k)}</button>`).join('');
   $('#useScene').textContent = t('scene'); $('#takePhoto').textContent = t('photo'); $('#useScene').className = S.photo ? '' : 'on'; $('#takePhoto').className = S.photo ? 'on' : '';
   $('#hint').textContent = t(S.photo ? 'hintP' : 'hintS'); HD.hidden = !S.photo; $('#stage').classList.toggle('photo', !!S.photo); if (S.photo) handles();
   draw();
 }
-async function font() { const [f, w] = FONTS[S.font]; try { await document.fonts.load(`${w} 40px "${f}"`, S.name || t('def')); } catch (e) {} draw(); }
+async function font() { const [f, w] = FONT; try { await document.fonts.load(`${w} 40px "${f}"`, S.name || t('def')); } catch (e) {} draw(); }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.l) { lang = d.l; try { localStorage.setItem('alsanad-lang', lang); } catch (x) {} ui(); }
   else if (d.type) { S.type = d.type; if (isLit()) S.night = true; ui(); }
-  else if (d.font) { S.font = +d.font; ui(); font(); }
   else if (d.light) { S.light = d.light; ui(); } else if (d.ink) { S.ink = d.ink; ui(); }
   else if (d.back !== undefined) { S.back = d.back || null; ui(); }
   else if (d.time) { S.night = d.time === 'true'; ui(); }
@@ -162,8 +161,8 @@ const blob = () => new Promise(r => { paint(); cv.toBlob(r, 'image/jpeg', .9); }
 async function save() { const b = await blob(), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'alsanad-preview.jpg'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 $('#save').onclick = () => { save(); count('preview-save'); };
 $('#wa').onclick = async () => {
-  const [a, b] = t('types')[S.type], c = S.type === 'lit3d' ? [t('light'), S.light] : [t('color'), S.ink];
-  const m = [t('msg'), `${t('name')}: ${S.name.trim() || '-'}`, `${t('type')}: ${a} (${b})`, `${t('font')}: ${FONTS[S.font][2]}`, `${c[0]}: ${c[1]}`, S.back ? `${t('back')}: ${S.back}` : '', S.line2.trim() ? `${t('line2')}: ${S.line2.trim()}` : ''].filter(Boolean).join('\n');
+  const [a, b] = t('types')[S.type], c = S.type === 'lit3d' ? [t('light'), t(S.light === LIGHT.white ? 'white' : 'warm')] : [t('color'), S.ink];
+  const m = [t('msg'), `${t('name')}: ${S.name.trim() || '-'}`, `${t('type')}: ${a} (${b})`, `${c[0]}: ${c[1]}`, S.back ? `${t('back')}: ${S.back}` : '', S.line2.trim() ? `${t('line2')}: ${S.line2.trim()}` : ''].filter(Boolean).join('\n');
   const w = window.open('', '_blank'); await save(); $('#hint').textContent = t('sent'); count('preview-whatsapp'); const u = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`; if (w) w.location = u; else location.href = u;
 };
 (async () => {
