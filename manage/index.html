@@ -56,7 +56,7 @@ input{font:600 17px var(--en);height:50px;border-radius:12px;border:1px solid va
 
 <main id="vLogin" class="login" hidden>
   <div class="box"><form id="lf">
-    <h1 id="lh">تسجيل الدخول</h1><p id="lp">أدخل اسم المستخدم وكلمة المرور.</p>
+    <h1 id="lh">تسجيل الدخول</h1><p id="lp">أدخل اسم المستخدم وكلمة المرور. في المرة الأولى افتح رابط الدعوة الخاص بك لاختيار كلمة المرور.</p>
     <label id="lu">اسم المستخدم<input id="uid" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
     <label>كلمة المرور<input id="pw" type="password" autocomplete="current-password" minlength="10" required></label>
     <label id="l2" hidden>تأكيد كلمة المرور<input id="pw2" type="password" autocomplete="new-password"></label>
@@ -118,6 +118,8 @@ async function home() {
 }
 $('#tf').addEventListener('submit', async e => { e.preventDefault(); const o = $('#te'); o.className = 'err'; o.textContent = ''; try { await api('/token', { token: $('#tk').value }); $('#tk').value = ''; await home(); o.className = 'err okm'; o.textContent = 'تم الحفظ. النشر يعمل الآن.'; } catch (x) { o.textContent = x.message; } });
 document.querySelectorAll('[data-inv]').forEach(b => b.onclick = async () => { const o = $('#inv'); o.hidden = false; try { o.textContent = location.origin + '/manage/#invite=' + (await api('/newinvite', { id: b.dataset.inv })).code; } catch (x) { o.textContent = x.message; } });
+// an invite link pasted while this page is already open only changes the hash, so reload to read it
+addEventListener('hashchange', () => { if (/invite=/.test(location.hash)) location.reload(); });
 (async () => {
   if (!location.hostname.endsWith('.pages.dev')) { show('vMove'); return; }
   const h = location.hash.match(/invite=([0-9a-f]+)/);
