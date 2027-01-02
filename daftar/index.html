@@ -17,16 +17,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
-<header id="top"><div class="wrap"><img src="icon-180.png" alt="" width="40" height="40"><div><h1>دفتر السند</h1><small id="who"></small></div><span id="sync" role="status"></span></div></header>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header id="top"><div class="wrap hd"><img src="icon-180.png" alt="" width="38" height="38"><div class="ttl"><h1>دفتر السند</h1><small><span id="who"></span><span id="sync" role="status"></span></small></div>
+<div id="fab" hidden><button class="main" data-new="job">+ شغلة</button><button data-new="move">+ فلوس</button></div></div>
+<nav id="nav" hidden><div class="wrap"><a href="#home">الرئيسية</a><a href="#log">السجل</a><a href="#acc">الحسابات</a><a href="#rep">التقرير</a></div></nav></header>
 <main class="wrap" id="view"></main>
-<div id="fab" hidden><button class="main" data-new="job">+ شغلة</button><button data-new="move">+ حركة فلوس</button></div>
-<nav id="nav" hidden><a href="#home">الرئيسية</a><a href="#jobs">الشغلات</a><a href="#acc">الحسابات</a><a href="#rep">التقرير</a></nav>
 <dialog id="dlg"></dialog>
 <div id="toast" role="alert"></div>
 <datalist id="custs"></datalist>
-<script src="app.js?v=2"></script>
+<script src="bg.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
