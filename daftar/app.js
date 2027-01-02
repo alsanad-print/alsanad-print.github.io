@@ -12,6 +12,7 @@ const dmy=k=>{const[y,m,d]=k.split('-').map(Number);return `${DN[new Date(y,m-1,
 const uid=()=>crypto.randomUUID();
 const norm=s=>String(s||'').trim().replace(/\s+/g,' ');
 const latin=s=>String(s??'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/٫/g,'.').replace(/[,،٬\s]/g,'');
+const code=s=>s.trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632);
 const num=s=>{s=latin(s);return s===''?null:Number(s)};
 let S={entries:[],hints:{},ver:null,user:null},tok='';
 try{tok=localStorage.getItem('daftar-tok')||''}catch{}
@@ -103,10 +104,11 @@ async function load(quiet){if(!tok)return gate();
 /* ---------- gate ---------- */
 function gate(){S={entries:[],hints:{},ver:null,user:null};$('#nav').hidden=$('#fab').hidden=true;sync('');$('#who').textContent='';
   const inv=new URLSearchParams(location.hash.slice(1)).get('i');
-  $('#view').innerHTML=inv?`<form class="gate" id="g"><h2>اختار رمزك</h2><p class="hint">رمز إلك بس، 6 أرقام أو أكثر. لا تنطيه لأحد، لأن موافقتك على الحسابات تتثبت بيه.</p><label class="f">الرمز<input id="p1" type="password" inputmode="numeric" autocomplete="new-password" required></label><label class="f">عيد الرمز<input id="p2" type="password" inputmode="numeric" autocomplete="new-password" required></label><p class="err" id="ge"></p><button class="btn main">حفظ ودخول</button></form>`
-  :`<form class="gate" id="g"><h2>دخول</h2><fieldset><legend>منو انت؟</legend><div class="seg"><label><input type="radio" name="u" value="ahmed" required><span>أحمد</span></label><label><input type="radio" name="u" value="aziz"><span>عزيز</span></label></div></fieldset><label class="f">الرمز<input id="p1" type="password" inputmode="numeric" autocomplete="current-password" required></label><p class="err" id="ge"></p><button class="btn main">دخول</button></form>`;
-  $('#g').onsubmit=async ev=>{ev.preventDefault();const bt=$('#g button'),er=$('#ge'),p=latin($('#p1').value);er.textContent='';
-    if(inv&&p!==latin($('#p2').value)){er.textContent='الرمزين مو نفس الشي';return}
+  $('#view').innerHTML=inv?`<form class="gate" id="g"><h2>اختار رمزك</h2><p class="hint">رمز إلك بس، 6 أو أكثر، أحرف إنكليزية أو أرقام أو الثنين. لا تنطيه لأحد، لأن موافقتك على الحسابات تتثبت بيه.</p><label class="f">الرمز<input id="p1" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64" autocomplete="new-password" required></label><label class="f">عيد الرمز<input id="p2" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64" autocomplete="new-password" required></label><label class="f sh"><input type="checkbox" id="shw"> شوف الرمز</label><p class="err" id="ge"></p><button class="btn main">حفظ ودخول</button></form>`
+  :`<form class="gate" id="g"><h2>دخول</h2><fieldset><legend>منو انت؟</legend><div class="seg"><label><input type="radio" name="u" value="ahmed" required><span>أحمد</span></label><label><input type="radio" name="u" value="aziz"><span>عزيز</span></label></div></fieldset><label class="f">الرمز<input id="p1" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64" autocomplete="current-password" required></label><label class="f sh"><input type="checkbox" id="shw"> شوف الرمز</label><p class="err" id="ge"></p><button class="btn main">دخول</button></form>`;
+  $('#shw').onchange=e=>$$('#p1,#p2').forEach(i=>i.type=e.target.checked?'text':'password');
+  $('#g').onsubmit=async ev=>{ev.preventDefault();const bt=$('#g button'),er=$('#ge'),p=code($('#p1').value);er.textContent='';
+    if(inv&&p!==code($('#p2').value)){er.textContent='الرمزين مو نفس الشي';return}
     bt.disabled=true;try{const d=inv?await api('setpin',{invite:inv,pin:p}):await api('login',{user:new FormData(ev.target).get('u'),pin:p});keep(d.token);history.replaceState(null,'',location.pathname+'#home');await load()}
     catch(x){er.textContent=x.message;bt.disabled=false}}}
 
